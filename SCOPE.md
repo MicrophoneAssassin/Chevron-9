@@ -160,7 +160,8 @@ The game is playable end to end at M5. M1 is where most of the technical risk si
    build our own Stargate, DHD and gate network (M1) and don't depend on another Stargate mod.
 2. ~~**SGC location**~~ **Decided (2026-12-06): its own dimension.** The SGC is a separate
    dimension that gates dial into, not a structure inside an overworld mountain.
-3. **Skill style**: level-by-use (recommended), or a single character level with free point allocation?
+3. ~~**Skill style**~~ **Decided (2026-12-06): level by use.** Each skill levels from doing it,
+   and its levels give perk points for that skill's own perks.
 4. **Combat feel**: hitscan vanilla-style guns (recommended, simpler), or projectile guns
    with bullet drop?
 5. **Single-player first or multiplayer first**: this affects how much sync and party work goes into v1.

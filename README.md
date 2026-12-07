@@ -41,7 +41,7 @@ src/main/resources/
 - [x] **M0** Project setup: mod id `sgcommand`, registries, creative tab, naquadah items and block
 - [x] **M1** Stargate + DHD, dialing, wormhole travel. Server logic covered by GameTests; playtested on 2026-12-06
 - [x] **M2** Abydos dimension: dry desert planet, naquadah ore, pyramid gate site built on first dial
-- [~] **M3** SGC base: its own dimension, base built in code, spawn/respawn there, iris, infirmary, surface elevator. Code done; needs a playtest
+- [x] **M3** SGC base: its own dimension, base built in code, spawn/respawn there, iris, infirmary, surface elevator
 - [ ] **M4** Skill system
 - [ ] **M5** Tier 1–2 gear
 - [ ] **M6** More worlds + research

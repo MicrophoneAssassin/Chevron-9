@@ -1,0 +1,33 @@
+{
+  "parent": "sgcommand:first_mission",
+  "display": {
+    "icon": {
+      "id": "sgcommand:staff_weapon"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.kill_jaffa.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.kill_jaffa.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "jaffa": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "sgcommand:jaffa"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

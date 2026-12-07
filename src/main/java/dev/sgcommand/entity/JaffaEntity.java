@@ -1,11 +1,11 @@
 package dev.sgcommand.entity;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.combat.StaffWeaponItem;
 import dev.sgcommand.registry.ModItems;
 import javax.annotation.Nullable;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntityType;
@@ -142,16 +142,16 @@ public class JaffaEntity extends Monster implements RangedAttackMob {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PILLAGER_AMBIENT;
+        return ModSounds.JAFFA_AMBIENT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
-        return SoundEvents.PILLAGER_HURT;
+        return ModSounds.JAFFA_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PILLAGER_DEATH;
+        return ModSounds.JAFFA_DEATH.get();
     }
 }

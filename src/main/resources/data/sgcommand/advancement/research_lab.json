@@ -1,0 +1,29 @@
+{
+  "parent": "sgcommand:naquadah",
+  "display": {
+    "icon": {
+      "id": "sgcommand:research_lab"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.research_lab.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.research_lab.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "lab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "sgcommand:research_lab"
+          }
+        ]
+      }
+    }
+  }
+}

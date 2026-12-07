@@ -1,0 +1,25 @@
+{
+  "parent": "sgcommand:chulak",
+  "display": {
+    "icon": {
+      "id": "sgcommand:goauld_tablet"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.p3x_421.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.p3x_421.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "p3x_421": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "sgcommand:p3x_421"
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package dev.sgcommand.gate;
 
+import dev.sgcommand.SGConfig;
 import dev.sgcommand.entity.JaffaEntity;
 import dev.sgcommand.registry.ModEntities;
 import net.minecraft.ChatFormatting;
@@ -108,7 +109,7 @@ final class ChulakTemple {
     /** A fresh garrison marches in when travellers return to a cleared Chulak. */
     static void onArrive(ServerLevel level, ServerPlayer player, BlockPos gate) {
         BlockPos centre = gate.offset(0, 0, CENTRE.getZ() - 12);
-        if (SiteKit.waveDue(level, Planet.CHULAK.id(), centre, 48, 3, e -> e instanceof JaffaEntity, 20 * 60 * 3)) {
+        if (SiteKit.waveDue(level, Planet.CHULAK.id(), centre, 48, 3, e -> e instanceof JaffaEntity, SiteKit.minutes(SGConfig.GARRISON_RETURN_MINUTES))) {
             garrison(level, gate.getY() - 1);
             player.displayClientMessage(Component.translatable("sgcommand.message.jaffa_patrol").withStyle(ChatFormatting.GOLD), true);
         }

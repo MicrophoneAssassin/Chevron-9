@@ -25,7 +25,10 @@ public final class ResearchRecipes {
     }
 
     /** Ticks one study takes. */
-    public static final int TIME = 200;
+    /** Ticks to study one artifact (from the config). */
+    public static int time() {
+        return 20 * dev.sgcommand.SGConfig.RESEARCH_SECONDS.getAsInt();
+    }
 
     private static Map<Item, Result> recipes;
 

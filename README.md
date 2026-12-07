@@ -29,7 +29,7 @@ If Gradle can't find Java, set it for the session first:
 src/main/java/dev/sgcommand/
   SGCommand.java          mod entry point
   SGCommandClient.java    client-only entry point (config screen)
-  SGConfig.java           common config (wormhole duration, skill cap, XP rate)
+  SGConfig.java           common config (gate, SGC, skills, planets, combat, research)
   registry/               blocks, items, creative tab
 src/main/resources/
   assets/sgcommand/       models, textures, lang
@@ -45,7 +45,7 @@ src/main/resources/
 - [x] **M4** Skill system: 5 skills that level by use, 3 perks each, skill screen (K)
 - [x] **M5** Tier 1–2 gear: hitscan guns, staff weapon, zat, SGC and Jaffa armor, GDO, C4, hostile Jaffa on Abydos
 - [x] **M6** More worlds + research: Chulak, the ice world P3X-421, Netu with a Goa'uld boss, research lab, address unlocks, tier 3 gear
-- [ ] **M7** Polish
+- [x] **M7** Polish: named sounds with subtitles, an advancement tree, more config options (modpack testing still to do)
 
 ## How to use a Stargate (M1)
 
@@ -156,3 +156,32 @@ Whoever last opened the lab gets 80 Xenoarchaeology XP per study.
 
 - `/sgc addresses unlock <planet|all>`: add planets to the address book
 - `/sgc addresses reset`: forget every found address (the SGC and P3X-118 stay)
+
+## Polish (M7)
+
+### Advancements
+
+A **Stargate Command** tab in the advancements screen is the only guide through the mod. It follows the address trail (P3X-118 → Abydos → Chulak → P3X-421 → Netu → the Goa'uld), plus branches for naquadah and the research lab, enemies defeated, and skill levels and perks.
+
+### Sounds
+
+Every sound has its own event under `sgcommand:` (for example `sgcommand:gate.open`) with a subtitle. For now `assets/sgcommand/sounds.json` points each one at a retuned vanilla sound, so a resource pack can swap in new audio without any code changes.
+
+### Config
+
+`config/sgcommand-common.toml`:
+
+| Section | Option | Default | What it does |
+|---|---|---|---|
+| stargate | `wormholeDurationSeconds` | 120 | How long an outgoing wormhole stays open |
+| stargate | `irisBlocksMobs` | true | A closed iris destroys mobs and items |
+| sgc | `spawnNewPlayersAtSgc` | true | New players start in the SGC |
+| sgc | `respawnAtSgc` | true | Players without a bed respawn in the SGC |
+| skills | `skillLevelCap` | 50 | Maximum skill level |
+| skills | `skillXpMultiplier` | 1.0 | Multiplier on skill XP |
+| planets | `coldExposure` | true | Freezing on P3X-421 |
+| planets | `coldDamage` | 1.0 | Damage every 2 s when fully frozen |
+| planets | `garrisonReturnMinutes` | 3 | Time before new enemies can arrive on Chulak and P3X-421 |
+| planets | `bossReturnMinutes` | 20 | Time before a new Goa'uld takes the throne on Netu |
+| combat | `enemyDamageMultiplier` | 1.0 | Multiplier on all damage from this mod's enemies |
+| research | `researchSeconds` | 10 | How long the research lab takes per artifact |

@@ -2,7 +2,6 @@ package dev.sgcommand.client;
 
 import dev.sgcommand.research.ResearchLabBlockEntity;
 import dev.sgcommand.research.ResearchLabMenu;
-import dev.sgcommand.research.ResearchRecipes;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -49,7 +48,7 @@ public class ResearchLabScreen extends AbstractContainerScreen<ResearchLabMenu> 
         int bw = 40;
         g.fill(bx - 1, by - 1, bx + bw + 1, by + 7, SLOT_EDGE);
         g.fill(bx, by, bx + bw, by + 6, SLOT);
-        int filled = menu.progress() * bw / ResearchRecipes.TIME;
+        int filled = menu.progress() * bw / Math.max(1, menu.total());
         if (filled > 0) {
             g.fill(bx, by, bx + filled, by + 6, BAR);
         }

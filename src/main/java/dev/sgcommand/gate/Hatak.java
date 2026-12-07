@@ -1,5 +1,6 @@
 package dev.sgcommand.gate;
 
+import dev.sgcommand.SGConfig;
 import dev.sgcommand.entity.GoauldEntity;
 import dev.sgcommand.registry.ModEntities;
 import net.minecraft.ChatFormatting;
@@ -24,8 +25,6 @@ final class Hatak {
     private static final int HULL_RX = 24;
     private static final int HULL_RZ = 20;
     private static final int PYRAMID_HALF = 13;
-    /** Boss respawn: no sooner than this after the last one. */
-    private static final long BOSS_COOLDOWN = 20L * 60 * 20;
 
     private Hatak() {}
 
@@ -118,7 +117,7 @@ final class Hatak {
     /** A new Goa'uld takes the throne if travellers return long after the last one fell. */
     static void onArrive(ServerLevel level, ServerPlayer player, BlockPos gate) {
         BlockPos throne = gate.offset(0, 0, HZ);
-        if (SiteKit.waveDue(level, Planet.NETU.id(), throne, 64, 1, e -> e instanceof GoauldEntity, BOSS_COOLDOWN)) {
+        if (SiteKit.waveDue(level, Planet.NETU.id(), throne, 64, 1, e -> e instanceof GoauldEntity, SiteKit.minutes(SGConfig.BOSS_RETURN_MINUTES))) {
             // Base of the pyramid sits 3 above the ground (two hull layers + floor).
             spawnBoss(level, gate.getY() + 2);
             player.displayClientMessage(Component.translatable("sgcommand.message.goauld_returned").withStyle(ChatFormatting.GOLD), true);

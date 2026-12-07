@@ -156,6 +156,11 @@ final class SiteKit {
      * True (and the wave timer is reset) if a new wave should come: fewer than {@code min} matching
      * entities near {@code centre} and at least {@code cooldown} ticks since the last wave.
      */
+    /** A config value in minutes, as ticks. */
+    static long minutes(java.util.function.Supplier<Integer> config) {
+        return 20L * 60 * config.get();
+    }
+
     static boolean waveDue(ServerLevel level, String planetId, BlockPos centre, double radius, int min,
                            Predicate<Entity> counts, long cooldown) {
         long now = level.getGameTime();

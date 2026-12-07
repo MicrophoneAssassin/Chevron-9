@@ -1,5 +1,6 @@
 package dev.sgcommand.item;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.gate.Glyphs;
 import dev.sgcommand.gate.KnownAddresses;
 import dev.sgcommand.gate.Planet;
@@ -9,7 +10,6 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -39,7 +39,7 @@ public class CartoucheItem extends Item {
         }
         if (KnownAddresses.learnAndAnnounce(sp.server, planet, sp.getDisplayName(), "sgcommand.message.cartouche_read")) {
             SkillManager.addXp(sp, Skill.XENOARCHAEOLOGY, 60);
-            level.playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.8f);
+            level.playSound(null, player.blockPosition(), ModSounds.CARTOUCHE_READ.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
             stack.consume(1, player);
         } else {
             player.displayClientMessage(Component.translatable("sgcommand.message.address_known", planet.displayName(),

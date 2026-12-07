@@ -1,0 +1,33 @@
+{
+  "parent": "sgcommand:kill_jaffa",
+  "display": {
+    "icon": {
+      "id": "sgcommand:staff_weapon"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.kill_serpent_guard.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.kill_serpent_guard.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "guard": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "sgcommand:serpent_guard"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package dev.sgcommand.research;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.gate.KnownAddresses;
 import dev.sgcommand.registry.ModBlockEntities;
 import dev.sgcommand.skill.Skill;
@@ -13,7 +14,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
@@ -49,6 +49,7 @@ public class ResearchLabBlockEntity extends BaseContainerBlockEntity {
             return switch (index) {
                 case 0 -> progress;
                 case 1 -> status.ordinal();
+                case 2 -> ResearchRecipes.time();
                 default -> 0;
             };
         }
@@ -64,7 +65,7 @@ public class ResearchLabBlockEntity extends BaseContainerBlockEntity {
 
         @Override
         public int getCount() {
-            return 2;
+            return 3;
         }
     };
 
@@ -88,9 +89,9 @@ public class ResearchLabBlockEntity extends BaseContainerBlockEntity {
         }
         progress++;
         if (progress % 40 == 1) {
-            level.playSound(null, worldPosition, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 0.4f, 1.6f);
+            level.playSound(null, worldPosition, ModSounds.RESEARCH_WORKING.get(), SoundSource.BLOCKS, 0.4f, 1.0f);
         }
-        if (progress >= ResearchRecipes.TIME) {
+        if (progress >= ResearchRecipes.time()) {
             progress = 0;
             finish(level);
         }
@@ -144,7 +145,7 @@ public class ResearchLabBlockEntity extends BaseContainerBlockEntity {
         if (player != null) {
             SkillManager.addXp(player, Skill.XENOARCHAEOLOGY, 80);
         }
-        level.playSound(null, worldPosition, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.8f, 1.4f);
+        level.playSound(null, worldPosition, ModSounds.RESEARCH_DONE.get(), SoundSource.BLOCKS, 0.8f, 1.0f);
     }
 
     public void setResearcher(Player player) {

@@ -1,5 +1,6 @@
 package dev.sgcommand.blockentity;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.SGConfig;
 import dev.sgcommand.block.StargateBlock;
 import dev.sgcommand.gate.GateNetwork;
@@ -28,7 +29,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -186,7 +186,7 @@ public class StargateBlockEntity extends BlockEntity {
     public boolean toggleIris() {
         irisClosed = !irisClosed;
         irisChangedAt = level != null ? level.getGameTime() : 0;
-        playSound(irisClosed ? SoundEvents.PISTON_CONTRACT : SoundEvents.PISTON_EXTEND, 1.5f, 0.6f);
+        playSound(irisClosed ? ModSounds.IRIS_CLOSE.get() : ModSounds.IRIS_OPEN.get(), 1.5f, 1.0f);
         sync();
         return irisClosed;
     }
@@ -213,7 +213,7 @@ public class StargateBlockEntity extends BlockEntity {
         outgoing = true;
         chevrons = 0;
         setState(GateState.DIALING);
-        playSound(SoundEvents.GRINDSTONE_USE, 1.0f, 0.6f);
+        playSound(ModSounds.GATE_DIAL.get(), 1.0f, 1.0f);
         return null;
     }
 
@@ -251,7 +251,7 @@ public class StargateBlockEntity extends BlockEntity {
                 if (elapsed >= (long) chevronTicks * (chevrons + 1)) {
                     if (chevrons < Glyphs.ADDRESS_LENGTH) {
                         chevrons++;
-                        playSound(SoundEvents.IRON_DOOR_CLOSE, 1.0f, 0.5f);
+                        playSound(ModSounds.GATE_CHEVRON.get(), 1.0f, 1.0f);
                         sync();
                     } else {
                         lockFinalChevron(level);
@@ -331,7 +331,7 @@ public class StargateBlockEntity extends BlockEntity {
         remotePos = target.pos();
         openUntil = until;
         setState(GateState.OPENING);
-        playSound(SoundEvents.BEACON_ACTIVATE, 2.0f, 0.7f);
+        playSound(ModSounds.GATE_OPEN.get(), 2.0f, 1.0f);
         other.acceptIncoming(level.dimension(), worldPosition, until);
     }
 
@@ -342,12 +342,12 @@ public class StargateBlockEntity extends BlockEntity {
         remotePos = fromPos;
         openUntil = until;
         setState(GateState.OPENING);
-        playSound(SoundEvents.BEACON_ACTIVATE, 2.0f, 0.7f);
+        playSound(ModSounds.GATE_OPEN.get(), 2.0f, 1.0f);
     }
 
     private void fail() {
         setState(GateState.FAILED);
-        playSound(SoundEvents.BEACON_DEACTIVATE, 1.5f, 0.5f);
+        playSound(ModSounds.GATE_FAIL.get(), 1.5f, 1.0f);
     }
 
     /** Closes this gate and, if it is still linked to us, the gate at the other end. */
@@ -367,7 +367,7 @@ public class StargateBlockEntity extends BlockEntity {
         remoteDim = null;
         remotePos = null;
         setState(GateState.CLOSING);
-        playSound(SoundEvents.BEACON_DEACTIVATE, 2.0f, 0.8f);
+        playSound(ModSounds.GATE_CLOSE.get(), 2.0f, 1.0f);
     }
 
     private void keepRemoteLoaded(ServerLevel level) {
@@ -428,8 +428,8 @@ public class StargateBlockEntity extends BlockEntity {
                 PlanetSites.onArrive(targetLevel, player);
             }
         }
-        playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.6f);
-        dest.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.6f);
+        playSound(ModSounds.GATE_TRAVEL.get(), 1.0f, 1.0f);
+        dest.playSound(ModSounds.GATE_TRAVEL.get(), 1.0f, 1.0f);
     }
 
     /**
@@ -467,8 +467,8 @@ public class StargateBlockEntity extends BlockEntity {
             }
         }
         if (anyHit) {
-            dest.playSound(SoundEvents.ANVIL_LAND, 1.0f, 0.5f);
-            playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.6f);
+            dest.playSound(ModSounds.GATE_IRIS_IMPACT.get(), 1.0f, 1.0f);
+            playSound(ModSounds.GATE_TRAVEL.get(), 1.0f, 1.0f);
         }
     }
 

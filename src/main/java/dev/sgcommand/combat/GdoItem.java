@@ -1,10 +1,10 @@
 package dev.sgcommand.combat;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.block.DhdBlock;
 import dev.sgcommand.blockentity.StargateBlockEntity;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -35,7 +35,7 @@ public class GdoItem extends Item {
             player.displayClientMessage(Component.translatable("sgcommand.gdo.no_wormhole"), true);
             return InteractionResultHolder.consume(stack);
         }
-        level.playSound(null, player.blockPosition(), SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.PLAYERS, 1.0f, 1.6f);
+        level.playSound(null, player.blockPosition(), ModSounds.GDO_TRANSMIT.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
         if (remote.isIrisClosed()) {
             remote.toggleIris();
             player.displayClientMessage(Component.translatable("sgcommand.gdo.accepted"), true);

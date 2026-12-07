@@ -1,11 +1,11 @@
 package dev.sgcommand.item;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.block.StargateFrameBlock;
 import dev.sgcommand.blockentity.StargateBlockEntity;
 import dev.sgcommand.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -39,7 +39,7 @@ public class IrisItem extends Item {
                 if (player == null || !player.getAbilities().instabuild) {
                     ctx.getItemInHand().shrink(1);
                 }
-                level.playSound(null, controller, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1.0f, 0.8f);
+                level.playSound(null, controller, ModSounds.IRIS_INSTALL.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
                 if (player != null) {
                     player.displayClientMessage(Component.translatable("sgcommand.message.iris_fitted"), true);
                 }

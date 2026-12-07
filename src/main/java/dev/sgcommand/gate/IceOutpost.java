@@ -1,5 +1,6 @@
 package dev.sgcommand.gate;
 
+import dev.sgcommand.SGConfig;
 import dev.sgcommand.entity.UnasEntity;
 import dev.sgcommand.registry.ModEntities;
 import net.minecraft.ChatFormatting;
@@ -107,7 +108,7 @@ final class IceOutpost {
 
     /** Unas come back to the gate area if travellers return after a while. */
     static void onArrive(ServerLevel level, ServerPlayer player, BlockPos gate) {
-        if (SiteKit.waveDue(level, Planet.ICE.id(), gate, 48, 2, e -> e instanceof UnasEntity, 20 * 60 * 4)) {
+        if (SiteKit.waveDue(level, Planet.ICE.id(), gate, 48, 2, e -> e instanceof UnasEntity, SiteKit.minutes(SGConfig.GARRISON_RETURN_MINUTES))) {
             surfaceUnas(level, gate.getY() - 1);
             player.displayClientMessage(Component.translatable("sgcommand.message.unas_nearby").withStyle(ChatFormatting.GOLD), true);
         }

@@ -1,0 +1,34 @@
+{
+  "parent": "sgcommand:first_mission",
+  "display": {
+    "icon": {
+      "id": "sgcommand:abydos_cartouche"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.address_found.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.address_found.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sgcommand:abydos_cartouche",
+              "sgcommand:chulak_cartouche",
+              "sgcommand:goauld_tablet",
+              "sgcommand:ancient_data_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

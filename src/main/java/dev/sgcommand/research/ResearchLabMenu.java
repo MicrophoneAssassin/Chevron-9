@@ -24,7 +24,7 @@ public class ResearchLabMenu extends AbstractContainerMenu {
 
     /** Client side. */
     public ResearchLabMenu(int id, Inventory inv) {
-        this(id, inv, new SimpleContainer(3), new SimpleContainerData(2));
+        this(id, inv, new SimpleContainer(3), new SimpleContainerData(3));
     }
 
     public ResearchLabMenu(int id, Inventory inv, Container lab, ContainerData data) {
@@ -64,6 +64,11 @@ public class ResearchLabMenu extends AbstractContainerMenu {
 
     public int progress() {
         return data.get(0);
+    }
+
+    /** Ticks a full study takes (the server's config value). */
+    public int total() {
+        return data.get(2);
     }
 
     public ResearchLabBlockEntity.Status status() {

@@ -1,0 +1,25 @@
+{
+  "parent": "sgcommand:p3x_421",
+  "display": {
+    "icon": {
+      "id": "sgcommand:ancient_data_crystal"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.netu.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.netu.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "netu": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "sgcommand:netu"
+      }
+    }
+  }
+}

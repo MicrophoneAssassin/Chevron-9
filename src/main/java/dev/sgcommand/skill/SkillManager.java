@@ -1,5 +1,6 @@
 package dev.sgcommand.skill;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.SGCommand;
 import dev.sgcommand.SGConfig;
 import dev.sgcommand.network.SkillsSyncPayload;
@@ -9,7 +10,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -64,7 +64,13 @@ public final class SkillManager {
             player.sendSystemMessage(Component.translatable("sgcommand.skill.new_point", newPoints, skill.displayName())
                     .withStyle(ChatFormatting.YELLOW));
         }
-        player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.3f);
+        player.level().playSound(null, player.blockPosition(), ModSounds.SKILL_LEVEL_UP.get(), SoundSource.PLAYERS, 0.6f, 1.0f);
+        if (after >= 10) {
+            ModAdvancements.award(player, "skill_10");
+        }
+        if (after >= 25) {
+            ModAdvancements.award(player, "skill_25");
+        }
     }
 
     /** Buys the next rank of a perk. Returns an error message, or null on success. */
@@ -86,7 +92,8 @@ public final class SkillManager {
         skills.setRank(perk, rank + 1);
         applyAttributes(player);
         sync(player);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.7f, 1.2f);
+        player.level().playSound(null, player.blockPosition(), ModSounds.SKILL_PERK.get(), SoundSource.PLAYERS, 0.7f, 1.0f);
+        ModAdvancements.award(player, "first_perk");
         return null;
     }
 

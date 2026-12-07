@@ -1,5 +1,6 @@
 package dev.sgcommand.entity;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.combat.HandDeviceItem;
 import dev.sgcommand.combat.PersonalShieldItem;
 import dev.sgcommand.registry.ModEntities;
@@ -12,7 +13,6 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.BossEvent;
@@ -120,7 +120,7 @@ public class GoauldEntity extends Monster {
             level.addFreshEntity(guard);
             level.sendParticles(ParticleTypes.FLASH, guard.getX(), guard.getY() + 1, guard.getZ(), 1, 0, 0, 0, 0);
         }
-        level.playSound(null, blockPosition(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.HOSTILE, 1.5f, 0.8f);
+        level.playSound(null, blockPosition(), ModSounds.GOAULD_SUMMON.get(), SoundSource.HOSTILE, 1.5f, 1.0f);
         Component msg = Component.translatable("sgcommand.message.goauld_guards");
         for (ServerPlayer p : bossBar.getPlayers()) {
             p.displayClientMessage(msg, true);
@@ -134,7 +134,7 @@ public class GoauldEntity extends Monster {
             amount *= SHIELD_LEAK;
             Vec3 c = getBoundingBox().getCenter();
             server.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 10, 0.5, 0.8, 0.5, 0.05);
-            server.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.HOSTILE, 1.0f, 1.4f);
+            server.playSound(null, blockPosition(), ModSounds.SHIELD_BLOCK.get(), SoundSource.HOSTILE, 1.0f, 1.0f);
         }
         return super.hurt(source, amount);
     }
@@ -202,17 +202,17 @@ public class GoauldEntity extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.EVOKER_AMBIENT;
+        return ModSounds.GOAULD_AMBIENT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.EVOKER_HURT;
+        return ModSounds.GOAULD_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.EVOKER_DEATH;
+        return ModSounds.GOAULD_DEATH.get();
     }
 
     @Override

@@ -1,0 +1,69 @@
+{
+  "parent": "sgcommand:netu",
+  "display": {
+    "icon": {
+      "id": "sgcommand:stargate"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.explorer.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.explorer.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "p3x_118": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "sgcommand:p3x_118"
+      }
+    },
+    "abydos": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "sgcommand:abydos"
+      }
+    },
+    "chulak": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "sgcommand:chulak"
+      }
+    },
+    "p3x_421": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "sgcommand:p3x_421"
+      }
+    },
+    "netu": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "sgcommand:netu"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "p3x_118"
+    ],
+    [
+      "abydos"
+    ],
+    [
+      "chulak"
+    ],
+    [
+      "p3x_421"
+    ],
+    [
+      "netu"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -1,10 +1,10 @@
 package dev.sgcommand.combat;
 
+import dev.sgcommand.registry.ModSounds;
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -35,7 +35,7 @@ public class StaffWeaponItem extends SwordItem {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && EnergyWeapons.canFire(player)) {
             if (!player.getAbilities().instabuild && !EnergyWeapons.use(stack)) {
-                level.playSound(null, player.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 0.6f, 0.8f);
+                level.playSound(null, player.blockPosition(), ModSounds.WEAPON_EMPTY.get(), SoundSource.PLAYERS, 0.6f, 0.8f);
             } else {
                 blast((ServerLevel) level, player, player.getViewVector(1.0f), 1.0f);
             }
@@ -60,7 +60,7 @@ public class StaffWeaponItem extends SwordItem {
             }
         }
         Hitscan.tracer(level, shot, ParticleTypes.FLAME, 0.7, ParticleTypes.LAVA);
-        level.playSound(null, shooter.getX(), shooter.getY(), shooter.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.0f, 0.7f);
+        level.playSound(null, shooter.getX(), shooter.getY(), shooter.getZ(), ModSounds.STAFF_FIRE.get(), SoundSource.HOSTILE, 1.0f, 1.0f);
     }
 
     @Override

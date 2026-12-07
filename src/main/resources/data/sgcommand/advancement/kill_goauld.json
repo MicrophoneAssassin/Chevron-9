@@ -1,0 +1,36 @@
+{
+  "parent": "sgcommand:netu",
+  "display": {
+    "icon": {
+      "id": "sgcommand:goauld_tech"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.kill_goauld.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.kill_goauld.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "goauld": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "sgcommand:goauld"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

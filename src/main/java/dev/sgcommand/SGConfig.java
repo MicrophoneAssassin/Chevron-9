@@ -46,6 +46,45 @@ public final class SGConfig {
 
     static {
         BUILDER.pop();
+        BUILDER.push("planets");
+    }
+
+    public static final ModConfigSpec.BooleanValue COLD_EXPOSURE = BUILDER
+            .comment("Whether players freeze on the ice world P3X-421 without warm clothes or a fire nearby.")
+            .define("coldExposure", true);
+
+    public static final ModConfigSpec.DoubleValue COLD_DAMAGE = BUILDER
+            .comment("Damage dealt every 2 seconds to a fully frozen player on P3X-421.")
+            .defineInRange("coldDamage", 1.0, 0.0, 20.0);
+
+    public static final ModConfigSpec.IntValue GARRISON_RETURN_MINUTES = BUILDER
+            .comment("Minutes after a planet's enemies were last sent in before a new group can arrive (Chulak, P3X-421).")
+            .defineInRange("garrisonReturnMinutes", 3, 0, 1440);
+
+    public static final ModConfigSpec.IntValue BOSS_RETURN_MINUTES = BUILDER
+            .comment("Minutes before a new Goa'uld can take the throne on Netu after the last one appeared.")
+            .defineInRange("bossReturnMinutes", 20, 0, 1440);
+
+    static {
+        BUILDER.pop();
+        BUILDER.push("combat");
+    }
+
+    public static final ModConfigSpec.DoubleValue ENEMY_DAMAGE_MULTIPLIER = BUILDER
+            .comment("Multiplier on all damage dealt by this mod's enemies (Jaffa, Serpent Guards, Unas, Goa'uld).")
+            .defineInRange("enemyDamageMultiplier", 1.0, 0.0, 10.0);
+
+    static {
+        BUILDER.pop();
+        BUILDER.push("research");
+    }
+
+    public static final ModConfigSpec.IntValue RESEARCH_SECONDS = BUILDER
+            .comment("How long the research lab takes to study one artifact, in seconds.")
+            .defineInRange("researchSeconds", 10, 1, 600);
+
+    static {
+        BUILDER.pop();
     }
 
     public static final ModConfigSpec SPEC = BUILDER.build();

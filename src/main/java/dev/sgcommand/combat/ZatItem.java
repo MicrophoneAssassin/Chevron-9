@@ -1,11 +1,11 @@
 package dev.sgcommand.combat;
 
+import dev.sgcommand.registry.ModSounds;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -34,7 +34,7 @@ public class ZatItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && EnergyWeapons.canFire(player)) {
             if (!player.getAbilities().instabuild && !EnergyWeapons.use(stack)) {
-                level.playSound(null, player.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 0.6f, 1.2f);
+                level.playSound(null, player.blockPosition(), ModSounds.WEAPON_EMPTY.get(), SoundSource.PLAYERS, 0.6f, 1.2f);
             } else {
                 fire((ServerLevel) level, player);
             }
@@ -56,7 +56,7 @@ public class ZatItem extends Item {
             }
         }
         Hitscan.tracer(level, shot, ParticleTypes.ELECTRIC_SPARK, 0.5, ParticleTypes.ELECTRIC_SPARK);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.0f, 1.8f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.ZAT_FIRE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
     }
 
     @Override

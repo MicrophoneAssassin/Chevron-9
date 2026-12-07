@@ -1,5 +1,6 @@
 package dev.sgcommand.combat;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.block.C4Block;
 import dev.sgcommand.registry.ModBlocks;
 import java.util.ArrayList;
@@ -8,7 +9,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -56,7 +56,7 @@ public class DetonatorItem extends Item {
         } else {
             links.add(pos.asLong());
             stack.set(ModDataComponents.LINKED_CHARGES.get(), List.copyOf(links));
-            level.playSound(null, pos, SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.PLAYERS, 1.0f, 1.8f);
+            level.playSound(null, pos, ModSounds.C4_ARM.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
             message(player, Component.translatable("sgcommand.detonator.linked", links.size(), MAX_LINKS));
         }
         return InteractionResult.CONSUME;
@@ -91,7 +91,7 @@ public class DetonatorItem extends Item {
             }
         }
         stack.set(ModDataComponents.LINKED_CHARGES.get(), List.copyOf(kept));
-        level.playSound(null, player.blockPosition(), SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.PLAYERS, 1.0f, 1.4f);
+        level.playSound(null, player.blockPosition(), ModSounds.DETONATOR_CLICK.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
         message(player, Component.translatable("sgcommand.detonator.fired", fired));
         return InteractionResultHolder.consume(stack);
     }

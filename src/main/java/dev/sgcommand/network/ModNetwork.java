@@ -1,5 +1,6 @@
 package dev.sgcommand.network;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.block.DhdBlock;
 import dev.sgcommand.blockentity.StargateBlockEntity;
 import dev.sgcommand.registry.ModBlocks;
@@ -11,7 +12,6 @@ import dev.sgcommand.skill.SkillMath;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -40,7 +40,7 @@ public final class ModNetwork {
         if (error != null) {
             player.displayClientMessage(error, true);
         } else {
-            player.level().playSound(null, payload.dhdPos(), SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 1.0f, 0.6f);
+            player.level().playSound(null, payload.dhdPos(), ModSounds.DHD_PRESS.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
             SkillEvents.onDial(player);
         }
     }

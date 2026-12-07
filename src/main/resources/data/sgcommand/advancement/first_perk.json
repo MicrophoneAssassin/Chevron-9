@@ -1,0 +1,22 @@
+{
+  "parent": "sgcommand:skill_10",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.first_perk.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.first_perk.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

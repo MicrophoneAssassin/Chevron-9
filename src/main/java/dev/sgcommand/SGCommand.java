@@ -6,6 +6,7 @@ import dev.sgcommand.combat.ModDataComponents;
 import dev.sgcommand.combat.ModEffects;
 import dev.sgcommand.combat.Tier3Events;
 import dev.sgcommand.event.ColdExposure;
+import dev.sgcommand.event.EnemyDamage;
 import dev.sgcommand.event.SgcCommand;
 import dev.sgcommand.event.SgcSpawn;
 import dev.sgcommand.network.ModNetwork;
@@ -15,6 +16,7 @@ import dev.sgcommand.registry.ModCreativeTabs;
 import dev.sgcommand.registry.ModEntities;
 import dev.sgcommand.registry.ModItems;
 import dev.sgcommand.registry.ModMenus;
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.skill.ModAttachments;
 import dev.sgcommand.skill.SkillEvents;
 import net.minecraft.resources.ResourceLocation;
@@ -36,6 +38,7 @@ public class SGCommand {
         ModDataComponents.COMPONENTS.register(modEventBus);
         ModArmorMaterials.MATERIALS.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
+        ModSounds.SOUNDS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
@@ -56,6 +59,7 @@ public class SGCommand {
         SkillEvents.register(NeoForge.EVENT_BUS);
         Tier3Events.register(NeoForge.EVENT_BUS);
         ColdExposure.register(NeoForge.EVENT_BUS);
+        EnemyDamage.register(NeoForge.EVENT_BUS);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

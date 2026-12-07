@@ -1,5 +1,6 @@
 package dev.sgcommand.block;
 
+import dev.sgcommand.registry.ModSounds;
 import com.mojang.serialization.MapCodec;
 import dev.sgcommand.gate.Planet;
 import dev.sgcommand.gate.SgcBase;
@@ -9,7 +10,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -55,7 +55,7 @@ public class SgcElevatorBlock extends Block {
             }
             earth.getChunkAt(target);
             sp.teleportTo(earth, target.getX() + 0.5, target.getY(), target.getZ() + 0.5, Set.of(), sp.getYRot(), sp.getXRot());
-            earth.playSound(null, target, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 1.0f, 0.5f);
+            earth.playSound(null, target, ModSounds.ELEVATOR.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
         } else if (level.dimension().equals(Level.OVERWORLD)) {
             ServerLevel sgc = SgcBase.ensure(sp.server);
             if (sgc == null) {
@@ -65,7 +65,7 @@ public class SgcElevatorBlock extends Block {
             data.putLong(RETURN_POS, sp.blockPosition().asLong());
             sp.teleportTo(sgc, SgcBase.ELEVATOR_ARRIVAL.x, SgcBase.ELEVATOR_ARRIVAL.y, SgcBase.ELEVATOR_ARRIVAL.z,
                     Set.of(), SgcBase.SPAWN_YAW, 0.0f);
-            sgc.playSound(null, BlockPos.containing(SgcBase.ELEVATOR_ARRIVAL), SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 1.0f, 0.5f);
+            sgc.playSound(null, BlockPos.containing(SgcBase.ELEVATOR_ARRIVAL), ModSounds.ELEVATOR.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
         } else {
             player.displayClientMessage(Component.translatable("sgcommand.message.elevator_wrong_world"), true);
         }

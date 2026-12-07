@@ -1,0 +1,22 @@
+{
+  "parent": "sgcommand:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:experience_bottle"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.skill_10.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.skill_10.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

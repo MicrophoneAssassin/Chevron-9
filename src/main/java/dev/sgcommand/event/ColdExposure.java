@@ -1,5 +1,6 @@
 package dev.sgcommand.event;
 
+import dev.sgcommand.SGConfig;
 import dev.sgcommand.combat.ModDamageTypes;
 import dev.sgcommand.gate.Planet;
 import java.util.Map;
@@ -42,7 +43,7 @@ public final class ColdExposure {
 
     private static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.isCreative() || player.isSpectator()
-                || !player.level().dimension().equals(Planet.ICE.dimension())) {
+                || !player.level().dimension().equals(Planet.ICE.dimension()) || !SGConfig.COLD_EXPOSURE.getAsBoolean()) {
             return;
         }
         ServerLevel level = player.serverLevel();
@@ -58,7 +59,7 @@ public final class ColdExposure {
         int frozen = Math.min(FROST_CAP, player.getTicksFrozen() + add);
         player.setTicksFrozen(frozen);
         if (frozen >= FROST_CAP && player.tickCount % 40 == 0) {
-            player.hurt(ModDamageTypes.environment(level, ModDamageTypes.COLD), 1.0f);
+            player.hurt(ModDamageTypes.environment(level, ModDamageTypes.COLD), (float) SGConfig.COLD_DAMAGE.getAsDouble());
         }
         long now = level.getGameTime();
         Long last = LAST_HINT.get(player.getUUID());

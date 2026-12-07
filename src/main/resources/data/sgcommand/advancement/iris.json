@@ -1,0 +1,29 @@
+{
+  "parent": "sgcommand:naquadah",
+  "display": {
+    "icon": {
+      "id": "sgcommand:iris"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.iris.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.iris.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "iris": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "sgcommand:iris"
+          }
+        ]
+      }
+    }
+  }
+}

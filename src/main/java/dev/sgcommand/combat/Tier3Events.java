@@ -1,9 +1,9 @@
 package dev.sgcommand.combat;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.entity.GoauldEntity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,7 +33,7 @@ public final class Tier3Events {
                 stack.hurtAndBreak(Math.max(1, (int) Math.ceil(event.getAmount())), target, LivingEntity.getSlotForHand(hand));
                 Vec3 c = target.getBoundingBox().getCenter();
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 12, 0.5, 0.8, 0.5, 0.05);
-                level.playSound(null, target.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1.0f, 1.4f);
+                level.playSound(null, target.blockPosition(), ModSounds.SHIELD_BLOCK.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
                 return;
             }
         }

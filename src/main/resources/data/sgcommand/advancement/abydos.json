@@ -1,0 +1,25 @@
+{
+  "parent": "sgcommand:address_found",
+  "display": {
+    "icon": {
+      "id": "sgcommand:abydos_cartouche"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.abydos.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.abydos.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "abydos": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "sgcommand:abydos"
+      }
+    }
+  }
+}

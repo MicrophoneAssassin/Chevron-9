@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "sgcommand:stargate"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.root.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/polished_deepslate.png"
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

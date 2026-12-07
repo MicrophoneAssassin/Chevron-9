@@ -1,11 +1,11 @@
 package dev.sgcommand.block;
 
+import dev.sgcommand.registry.ModSounds;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
@@ -47,7 +47,7 @@ public class InfirmaryBedBlock extends Block {
             return InteractionResult.SUCCESS;
         }
         treat(player);
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0f, 1.2f);
+        level.playSound(null, pos, ModSounds.INFIRMARY_HEAL.get(), SoundSource.BLOCKS, 1.0f, 1.0f);
         player.displayClientMessage(Component.translatable("sgcommand.message.infirmary"), true);
         return InteractionResult.CONSUME;
     }

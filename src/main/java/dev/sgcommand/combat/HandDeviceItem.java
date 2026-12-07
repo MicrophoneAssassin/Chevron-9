@@ -1,11 +1,11 @@
 package dev.sgcommand.combat;
 
+import dev.sgcommand.registry.ModSounds;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -76,7 +76,7 @@ public class HandDeviceItem extends Item {
             double spread = i * 0.25;
             level.sendParticles(GOLD, c.x, c.y, c.z, 4 + i, spread, spread, spread, 0.0);
         }
-        level.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.PLAYERS, 1.0f, 0.7f);
+        level.playSound(null, user.getX(), user.getY(), user.getZ(), ModSounds.HAND_DEVICE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
         return hits;
     }
 

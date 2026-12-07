@@ -1,5 +1,6 @@
 package dev.sgcommand.item;
 
+import dev.sgcommand.registry.ModSounds;
 import dev.sgcommand.skill.PlayerSkills;
 import dev.sgcommand.skill.Skill;
 import dev.sgcommand.skill.SkillManager;
@@ -7,7 +8,6 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -39,7 +39,7 @@ public class AncientTomeItem extends Item {
             SkillManager.addXp(sp, weakest, XP);
             sp.displayClientMessage(Component.translatable("sgcommand.message.tome_read", weakest.displayName())
                     .withStyle(ChatFormatting.LIGHT_PURPLE), true);
-            level.playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
+            level.playSound(null, player.blockPosition(), ModSounds.TOME_READ.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
             stack.consume(1, player);
         }
         return InteractionResultHolder.consume(stack);

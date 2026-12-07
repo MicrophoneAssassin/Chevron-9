@@ -1,12 +1,12 @@
 package dev.sgcommand.combat;
 
+import dev.sgcommand.registry.ModSounds;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -104,7 +104,7 @@ public class GunItem extends Item {
             Hitscan.damage(shot.entity(), ModDamageTypes.source(level, ModDamageTypes.BULLET, player), stats.damage, shot.end());
         }
         Hitscan.tracer(level, shot, ParticleTypes.CRIT, 2.5, ParticleTypes.SMOKE);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIREWORK_ROCKET_BLAST,
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.GUN_FIRE.get(),
                 SoundSource.PLAYERS, 1.0f, stats.pitch + player.getRandom().nextFloat() * 0.1f);
         if (!stats.automatic) {
             player.getCooldowns().addCooldown(this, stats.ticksPerShot);
@@ -120,13 +120,13 @@ public class GunItem extends Item {
         int got = player.getAbilities().instabuild ? need : take(player.getInventory(), stats.ammo.get(), need);
         if (got <= 0) {
             player.displayClientMessage(Component.translatable("sgcommand.gun.no_ammo", stats.ammo.get().getDescription()), true);
-            player.level().playSound(null, player.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 0.6f, 1.6f);
+            player.level().playSound(null, player.blockPosition(), ModSounds.WEAPON_EMPTY.get(), SoundSource.PLAYERS, 0.6f, 1.6f);
             player.getCooldowns().addCooldown(this, 10);
             return;
         }
         stack.set(ModDataComponents.AMMO.get(), ammo(stack) + got);
         player.getCooldowns().addCooldown(this, stats.reloadTicks);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 1.0f, 1.3f);
+        player.level().playSound(null, player.blockPosition(), ModSounds.GUN_RELOAD.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
     }
 
     private static int take(Inventory inv, Item item, int max) {

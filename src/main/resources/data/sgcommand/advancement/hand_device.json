@@ -1,0 +1,29 @@
+{
+  "parent": "sgcommand:kill_goauld",
+  "display": {
+    "icon": {
+      "id": "sgcommand:hand_device"
+    },
+    "title": {
+      "translate": "advancements.sgcommand.hand_device.title"
+    },
+    "description": {
+      "translate": "advancements.sgcommand.hand_device.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "device": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "sgcommand:hand_device"
+          }
+        ]
+      }
+    }
+  }
+}

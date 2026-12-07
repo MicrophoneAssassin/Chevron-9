@@ -8,6 +8,7 @@ import dev.sgcommand.block.IrisControlBlock;
 import dev.sgcommand.block.SgcElevatorBlock;
 import dev.sgcommand.block.StargateBlock;
 import dev.sgcommand.block.StargateFrameBlock;
+import dev.sgcommand.research.ResearchLabBlock;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -100,6 +101,15 @@ public final class ModBlocks {
                     .sound(SoundType.WOOL)
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY));
+
+    /** Research lab: turns alien artifacts into addresses and gear. */
+    public static final DeferredBlock<ResearchLabBlock> RESEARCH_LAB = BLOCKS.registerBlock("research_lab", ResearchLabBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(3.5f, 6.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL)
+                    .lightLevel(s -> 7));
 
     private static BlockBehaviour.Properties gateProperties() {
         return BlockBehaviour.Properties.of()

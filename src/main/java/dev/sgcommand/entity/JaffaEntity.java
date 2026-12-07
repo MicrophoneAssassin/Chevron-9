@@ -41,7 +41,7 @@ public class JaffaEntity extends Monster implements RangedAttackMob {
     private static final float MOB_BLAST_SCALE = 0.45f;
     private static final double MELEE_RANGE = 2.5;
 
-    private final RangedAttackGoal rangedGoal = new RangedAttackGoal(this, 1.0, 45, 75, 18.0f);
+    private final RangedAttackGoal rangedGoal = new RangedAttackGoal(this, 1.0, attackIntervalMin(), attackIntervalMin() + 30, 18.0f);
     private final MeleeAttackGoal meleeGoal = new MeleeAttackGoal(this, 1.15, false);
     /** Which attack goal is installed; null until the first check. */
     @Nullable
@@ -57,7 +57,17 @@ public class JaffaEntity extends Monster implements RangedAttackMob {
                 .add(Attributes.MAX_HEALTH, 24.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.27)
                 .add(Attributes.ATTACK_DAMAGE, 4.0)
-                                .add(Attributes.FOLLOW_RANGE, 32.0);
+                .add(Attributes.FOLLOW_RANGE, 32.0);
+    }
+
+    /** Fewest ticks between staff blasts. */
+    protected int attackIntervalMin() {
+        return 45;
+    }
+
+    /** Damage of this mob's staff blasts relative to a player's. */
+    protected float blastScale() {
+        return MOB_BLAST_SCALE;
     }
 
     @Override
@@ -66,7 +76,7 @@ public class JaffaEntity extends Monster implements RangedAttackMob {
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.9));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 10.0f));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this, JaffaEntity.class).setAlertOthers());
+        targetSelector.addGoal(1, new HurtByTargetGoal(this, JaffaEntity.class, GoauldEntity.class).setAlertOthers());
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
     }
@@ -103,7 +113,7 @@ public class JaffaEntity extends Monster implements RangedAttackMob {
             float inaccuracy = 20 - server.getDifficulty().getId() * 4;
             aim = aim.normalize().add(getRandom().triangle(0, inaccuracy * 0.01), getRandom().triangle(0, inaccuracy * 0.01),
                     getRandom().triangle(0, inaccuracy * 0.01));
-            StaffWeaponItem.blast(server, this, aim, MOB_BLAST_SCALE);
+            StaffWeaponItem.blast(server, this, aim, blastScale());
         }
     }
 

@@ -44,7 +44,7 @@ src/main/resources/
 - [x] **M3** SGC base: its own dimension, base built in code, spawn/respawn there, iris, infirmary, surface elevator
 - [x] **M4** Skill system: 5 skills that level by use, 3 perks each, skill screen (K)
 - [x] **M5** Tier 1–2 gear: hitscan guns, staff weapon, zat, SGC and Jaffa armor, GDO, C4, hostile Jaffa on Abydos
-- [ ] **M6** More worlds + research
+- [x] **M6** More worlds + research: Chulak, the ice world P3X-421, Netu with a Goa'uld boss, research lab, address unlocks, tier 3 gear
 - [ ] **M7** Polish
 
 ## How to use a Stargate (M1)
@@ -109,3 +109,50 @@ Goa'uld weapons (staff, zat) need **Marksmanship 5** (creative mode ignores this
 - Its gate stands on a stone dais in a clearing. A Jaffa camp (three tents, a campfire and a supply chest) is about 18 blocks south of the gate, held by a squad of 3 Jaffa. More Jaffa spawn there naturally, day and night.
 - If you arrive after the camp has been cleared (fewer than 2 Jaffa left), a new squad moves in, at most once every 3 minutes.
 - Brand-new players who start in the SGC get a starter kit (M9 pistol, 48 rounds, a full set of SGC armor, bread) and a message telling them to dial P3X-118.
+
+## Worlds and research (M6)
+
+### Finding addresses
+
+The SGC and P3X-118 are in every DHD's address book from the start. Other planets show up once someone in the world finds their address, and then they show up for **everyone**. You can still dial any planet by typing its six glyphs on the DHD; reaching a planet that way adds it to the book too.
+
+| Planet | How you find the address |
+|---|---|
+| **Abydos** | The **Abydos Cartouche** in the Jaffa camp chest on P3X-118 (Jaffa there also drop it sometimes) |
+| **Chulak** | The **Chulak Cartouche** in the offering chest beside the gate in the Abydos pyramid (Jaffa on Abydos also drop it sometimes) |
+| **P3X-421** (ice world) | Research the **Goa'uld Tablet** from the temple altar on Chulak |
+| **Netu** | Research the **Ancient Data Crystal** from the buried outpost on P3X-421 |
+
+Right-click a cartouche to read it. Tablets and crystals go in the research lab.
+
+### Research Lab
+
+Craft it from glass, a book, iron, a naquadah ingot and redstone. Put an artifact in the top slot and a naquadah ingot (power) in the bottom one, and the study takes 10 seconds:
+
+| Artifact | Result |
+|---|---|
+| Goa'uld Tablet | P3X-421's address |
+| Ancient Data Crystal | Netu's address |
+| Ancient Relic | **Ancient Tome**: right-click for 250 XP in your weakest skill |
+| Goa'uld Technology | **Goa'uld Personal Shield** |
+| Cartouches | The address on them (same as reading them) |
+
+Whoever last opened the lab gets 80 Xenoarchaeology XP per study.
+
+### The worlds
+
+- **Chulak** (tier 2): temperate forest. A road leads south from the gate to an open temple of Apophis, with Jaffa tents either side. Jaffa and **Serpent Guards** (full armor, tougher, faster staff fire) guard it. The altar chest holds the Goa'uld Tablet.
+- **P3X-421** (tier 2): frozen tundra. **It's cold:** without two pieces of cold-weather gear (or full leather) you slowly freeze and then take damage. Standing near a campfire, fire, lava or magma keeps you warm, and there's a campfire by the gate. **Unas** (big, tough, melee) roam the snow. A stairwell east of the gate leads down to a buried Ancient outpost whose chest holds the Ancient Data Crystal, relics and cold-weather gear. Craft the **Parka** set from white wool and leather.
+- **Netu** (tier 3): volcanic blackstone and basalt with lava pools. A ha'tak has landed south of the gate. Inside its pyramid sits a **Goa'uld System Lord** (boss bar, 160 health). His personal shield lets only about a third of bullet and energy damage through, so get close. Up close he throws you back with his hand device, and at half health he calls two Serpent Guards. He drops the **Hand Device** and Goa'uld Technology. Treasury chests flank the throne. A new Goa'uld takes the throne if you return 20 minutes after the last one fell.
+
+### Tier 3 gear
+
+| Item | What it does |
+|---|---|
+| **Goa'uld Hand Device** | Right-click: a wave of force (7 blocks, cone) that hurts and throws back everything in front of you. 1.5 s cooldown. Repair with naquadah. |
+| **Goa'uld Personal Shield** | Hold in either hand: stops bullets, staff blasts, zat fire, arrows and other projectiles completely, wearing down with each hit. Melee gets through. |
+
+### Test commands
+
+- `/sgc addresses unlock <planet|all>`: add planets to the address book
+- `/sgc addresses reset`: forget every found address (the SGC and P3X-118 stay)

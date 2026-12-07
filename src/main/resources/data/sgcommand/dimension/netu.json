@@ -1,0 +1,11 @@
+{
+  "type": "sgcommand:netu",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "sgcommand:netu",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "sgcommand:netu_wastes"
+    }
+  }
+}

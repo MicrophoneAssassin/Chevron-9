@@ -7,6 +7,8 @@ import dev.sgcommand.skill.Skill;
 import dev.sgcommand.skill.SkillManager;
 import java.util.Arrays;
 import net.minecraft.commands.SharedSuggestionProvider;
+import dev.sgcommand.gate.KnownAddresses;
+import dev.sgcommand.gate.Planet;
 import dev.sgcommand.gate.SgcBase;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -22,6 +24,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  *   <li>{@code /sgc tp}: go to the SGC spawn point</li>
  *   <li>{@code /sgc skills xp <skill> <amount>}: give yourself skill XP (for testing perks)</li>
  *   <li>{@code /sgc skills reset}: clear all your skill XP and perks</li>
+ *   <li>{@code /sgc addresses unlock <planet|all>}: add planets to every address book</li>
+ *   <li>{@code /sgc addresses reset}: forget every planet found so far</li>
  * </ul>
  */
 public final class SgcCommand {
@@ -64,6 +68,33 @@ public final class SgcCommand {
                             SkillManager.applyAttributes(player);
                             SkillManager.sync(player);
                             ctx.getSource().sendSuccess(() -> Component.translatable("sgcommand.command.skills_reset"), false);
+                            return 1;
+                        })))
+                .then(Commands.literal("addresses")
+                        .then(Commands.literal("unlock")
+                                .then(Commands.argument("planet", StringArgumentType.word())
+                                        .suggests((ctx, b) -> SharedSuggestionProvider.suggest(
+                                                java.util.stream.Stream.concat(java.util.stream.Stream.of("all"),
+                                                        Planet.ALL.stream().map(Planet::id)), b))
+                                        .executes(ctx -> {
+                                            String id = StringArgumentType.getString(ctx, "planet");
+                                            CommandSourceStack source = ctx.getSource();
+                                            Planet one = Planet.byId(id);
+                                            if (one == null && !id.equals("all")) {
+                                                source.sendFailure(Component.translatable("sgcommand.command.no_planet", id));
+                                                return 0;
+                                            }
+                                            for (Planet p : Planet.ALL) {
+                                                if (one == null || p == one) {
+                                                    KnownAddresses.learnAndAnnounce(source.getServer(), p, source.getDisplayName(),
+                                                            "sgcommand.message.research_address");
+                                                }
+                                            }
+                                            return 1;
+                                        })))
+                        .then(Commands.literal("reset").executes(ctx -> {
+                            KnownAddresses.get(ctx.getSource().getServer()).forgetAll();
+                            ctx.getSource().sendSuccess(() -> Component.translatable("sgcommand.command.addresses_reset"), true);
                             return 1;
                         })))
                 .then(Commands.literal("tp").executes(ctx -> {

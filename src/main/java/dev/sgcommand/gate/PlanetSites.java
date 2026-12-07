@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StairBlock;
@@ -41,6 +42,9 @@ public final class PlanetSites {
                 case PYRAMID -> Pyramid.build(level, BlockPos.ZERO);
                 case SGC -> SgcBase.build(level);
                 case CAMP -> TrainingCamp.build(level);
+                case TEMPLE -> ChulakTemple.build(level);
+                case OUTPOST -> IceOutpost.build(level);
+                case HATAK -> Hatak.build(level);
             };
             net.setPlanetSite(planet.id(), base);
             SGCommand.LOGGER.info("Built the {} gate site at {}", planet.id(), base.toShortString());
@@ -57,6 +61,29 @@ public final class PlanetSites {
             return net.lookup(planet.address());
         }
         return null;
+    }
+
+    /**
+     * Called after a player steps out of a gate onto a planet. The world learns the planet's address
+     * (if they typed it by hand), and the site may send fresh enemies.
+     */
+    public static void onArrive(ServerLevel level, ServerPlayer player) {
+        Planet planet = Planet.byDimension(level.dimension());
+        if (planet == null) {
+            return;
+        }
+        KnownAddresses.learnAndAnnounce(level.getServer(), planet, player.getDisplayName(), "sgcommand.message.address_visited");
+        BlockPos gate = GateNetwork.get(level.getServer()).planetSite(planet.id());
+        if (gate == null) {
+            return;
+        }
+        switch (planet.site()) {
+            case CAMP -> TrainingCamp.onArrive(level, player);
+            case TEMPLE -> ChulakTemple.onArrive(level, player, gate);
+            case OUTPOST -> IceOutpost.onArrive(level, player, gate);
+            case HATAK -> Hatak.onArrive(level, player, gate);
+            default -> {}
+        }
     }
 
     static void placeGate(ServerLevel level, BlockPos base, Direction facing) {
@@ -171,6 +198,8 @@ public final class PlanetSites {
                 level.setBlock(gateBase.offset(dx, 0, 1), step, Block.UPDATE_ALL);
             }
             level.setBlock(new BlockPos(cx + 5, floor + 1, cz - 1), ModBlocks.DHD.get().defaultBlockState(), Block.UPDATE_ALL);
+            // An offering chest by the gate holds the cartouche with Chulak's address.
+            SiteKit.chest(level, new BlockPos(cx - 5, floor + 1, cz - 1), Direction.EAST, SiteKit.loot("chests/abydos_pyramid"));
             return gateBase;
         }
 

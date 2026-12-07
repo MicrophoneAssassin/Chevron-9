@@ -4,6 +4,12 @@ import dev.sgcommand.SGCommand;
 import dev.sgcommand.combat.DetonatorItem;
 import dev.sgcommand.combat.GdoItem;
 import dev.sgcommand.combat.GunItem;
+import dev.sgcommand.combat.HandDeviceItem;
+import dev.sgcommand.combat.PersonalShieldItem;
+import dev.sgcommand.gate.Planet;
+import dev.sgcommand.item.AncientTomeItem;
+import dev.sgcommand.item.ArtifactItem;
+import dev.sgcommand.item.CartoucheItem;
 import dev.sgcommand.combat.ModArmorMaterials;
 import dev.sgcommand.combat.StaffWeaponItem;
 import dev.sgcommand.combat.ZatItem;
@@ -74,6 +80,45 @@ public final class ModItems {
 
     public static final DeferredItem<DeferredSpawnEggItem> JAFFA_SPAWN_EGG = ITEMS.registerItem("jaffa_spawn_egg",
             p -> new DeferredSpawnEggItem(ModEntities.JAFFA, 0x8A6A3A, 0xC9A227, p));
+
+    // --- M6: exploration and tier 3 ---
+    public static final DeferredItem<BlockItem> RESEARCH_LAB = ITEMS.registerSimpleBlockItem(ModBlocks.RESEARCH_LAB);
+
+    public static final DeferredItem<CartoucheItem> ABYDOS_CARTOUCHE = ITEMS.registerItem("abydos_cartouche",
+            p -> new CartoucheItem(Planet.ABYDOS, p), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<CartoucheItem> CHULAK_CARTOUCHE = ITEMS.registerItem("chulak_cartouche",
+            p -> new CartoucheItem(Planet.CHULAK, p), new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    /** Goa'uld writing from the temple on Chulak. Research it for the ice world's address. */
+    public static final DeferredItem<ArtifactItem> GOAULD_TABLET = ITEMS.registerItem("goauld_tablet", ArtifactItem::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+    /** From the Ancient outpost on the ice world. Research it for Netu's address. */
+    public static final DeferredItem<ArtifactItem> ANCIENT_DATA_CRYSTAL = ITEMS.registerItem("ancient_data_crystal", ArtifactItem::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    /** Ancient bric-a-brac. Research it for an Ancient tome. */
+    public static final DeferredItem<ArtifactItem> ANCIENT_RELIC = ITEMS.registerItem("ancient_relic", ArtifactItem::new,
+            new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<AncientTomeItem> ANCIENT_TOME = ITEMS.registerItem("ancient_tome", AncientTomeItem::new,
+            new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    /** Goa'uld technology salvaged on Netu. Research it to build a personal shield. */
+    public static final DeferredItem<ArtifactItem> GOAULD_TECH = ITEMS.registerItem("goauld_tech", ArtifactItem::new,
+            new Item.Properties().rarity(Rarity.RARE));
+
+    public static final DeferredItem<HandDeviceItem> HAND_DEVICE = ITEMS.registerItem("hand_device", HandDeviceItem::new,
+            new Item.Properties().rarity(Rarity.EPIC));
+    public static final DeferredItem<PersonalShieldItem> PERSONAL_SHIELD = ITEMS.registerItem("personal_shield", PersonalShieldItem::new,
+            new Item.Properties().rarity(Rarity.EPIC));
+
+    public static final DeferredItem<ArmorItem> PARKA_HOOD = armor("parka_hood", ModArmorMaterials.COLD_WEATHER, ArmorItem.Type.HELMET, 10);
+    public static final DeferredItem<ArmorItem> PARKA = armor("parka", ModArmorMaterials.COLD_WEATHER, ArmorItem.Type.CHESTPLATE, 10);
+    public static final DeferredItem<ArmorItem> SNOW_TROUSERS = armor("snow_trousers", ModArmorMaterials.COLD_WEATHER, ArmorItem.Type.LEGGINGS, 10);
+    public static final DeferredItem<ArmorItem> SNOW_BOOTS = armor("snow_boots", ModArmorMaterials.COLD_WEATHER, ArmorItem.Type.BOOTS, 10);
+
+    public static final DeferredItem<DeferredSpawnEggItem> SERPENT_GUARD_SPAWN_EGG = ITEMS.registerItem("serpent_guard_spawn_egg",
+            p -> new DeferredSpawnEggItem(ModEntities.SERPENT_GUARD, 0x5A5A5E, 0xC9A227, p));
+    public static final DeferredItem<DeferredSpawnEggItem> UNAS_SPAWN_EGG = ITEMS.registerItem("unas_spawn_egg",
+            p -> new DeferredSpawnEggItem(ModEntities.UNAS, 0x6B6355, 0x3B352C, p));
+    public static final DeferredItem<DeferredSpawnEggItem> GOAULD_SPAWN_EGG = ITEMS.registerItem("goauld_spawn_egg",
+            p -> new DeferredSpawnEggItem(ModEntities.GOAULD, 0x7A1F2B, 0xE0B040, p));
 
     private static DeferredItem<ArmorItem> armor(String name, Holder<ArmorMaterial> material, ArmorItem.Type type, int durabilityFactor) {
         return ITEMS.registerItem(name, p -> new ArmorItem(material, type, p.durability(type.getDurability(durabilityFactor))));

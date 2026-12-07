@@ -3,6 +3,8 @@ package dev.sgcommand;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.sgcommand.client.DhdScreen;
 import dev.sgcommand.client.JaffaRenderer;
+import dev.sgcommand.client.ResearchLabScreen;
+import dev.sgcommand.client.SimpleHumanoidRenderer;
 import dev.sgcommand.registry.ModEntities;
 import dev.sgcommand.client.SkillScreen;
 import dev.sgcommand.registry.ModItems;
@@ -62,11 +64,17 @@ public class SGCommandClient {
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.DHD.get(), DhdScreen::new);
+        event.register(ModMenus.RESEARCH_LAB.get(), ResearchLabScreen::new);
     }
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.STARGATE.get(), StargateRenderer::new);
         event.registerEntityRenderer(ModEntities.JAFFA.get(), JaffaRenderer::new);
+        event.registerEntityRenderer(ModEntities.SERPENT_GUARD.get(), JaffaRenderer::new);
+        event.registerEntityRenderer(ModEntities.UNAS.get(),
+                ctx -> new SimpleHumanoidRenderer<>(ctx, SGCommand.id("textures/entity/unas.png"), 1.15f));
+        event.registerEntityRenderer(ModEntities.GOAULD.get(),
+                ctx -> new SimpleHumanoidRenderer<>(ctx, SGCommand.id("textures/entity/goauld.png"), 1.0f));
     }
 
     /** Guns and the zat are held up and aimed with both arms in third person, like a loaded crossbow. */

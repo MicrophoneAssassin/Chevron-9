@@ -4,6 +4,7 @@ import dev.sgcommand.blockentity.StargateBlockEntity;
 import dev.sgcommand.gate.GateNetwork;
 import dev.sgcommand.gate.GateState;
 import dev.sgcommand.gate.Glyphs;
+import dev.sgcommand.gate.KnownAddresses;
 import dev.sgcommand.gate.Planet;
 import dev.sgcommand.registry.ModBlocks;
 import dev.sgcommand.registry.ModMenus;
@@ -93,7 +94,7 @@ public class DhdMenu extends AbstractContainerMenu {
 
     /**
      * Every other gate this DHD could dial: gates in this world first (nearest first), then
-     * planets (built or not yet built), then gates in other worlds.
+     * known planets (built or not yet built), then gates in other worlds.
      */
     public static List<BookEntry> buildAddressBook(ServerLevel level, StargateBlockEntity gate) {
         BlockPos here = gate.getBlockPos();
@@ -108,8 +109,10 @@ public class DhdMenu extends AbstractContainerMenu {
         for (GateNetwork.Entry e : sameWorld) {
             out.add(gateEntry(e));
         }
+        KnownAddresses known = KnownAddresses.get(level.getServer());
         for (Planet planet : Planet.ALL) {
-            if (!planet.address().equals(own)) {
+            // Planets nobody has found yet stay out of the book (typing the glyphs still works).
+            if (!planet.address().equals(own) && known.isKnown(planet)) {
                 out.add(new BookEntry(planet.address(), planet.displayName(), Component.translatable("sgcommand.book.planet")));
             }
         }

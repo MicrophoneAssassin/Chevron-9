@@ -26,6 +26,11 @@ public final class ModArmorMaterials {
             defense(2, 5, 7, 2), 10, SoundEvents.ARMOR_EQUIP_CHAIN, () -> Ingredient.of(ModItems.NAQUADAH_INGOT.get()),
             List.of(new ArmorMaterial.Layer(SGCommand.id("jaffa"))), 1.0f, 0.0f));
 
+    /** Cold-weather gear for the ice world: little protection, but two or more pieces keep the cold out. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> COLD_WEATHER = MATERIALS.register("cold_weather", () -> new ArmorMaterial(
+            defense(1, 2, 3, 1), 15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(Items.WHITE_WOOL),
+            List.of(new ArmorMaterial.Layer(SGCommand.id("cold_weather"))), 0.0f, 0.0f));
+
     private ModArmorMaterials() {}
 
     private static EnumMap<ArmorItem.Type, Integer> defense(int helmet, int legs, int chest, int boots) {

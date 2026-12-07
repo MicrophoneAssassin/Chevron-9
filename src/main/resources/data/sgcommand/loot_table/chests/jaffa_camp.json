@@ -133,6 +133,15 @@
           "weight": 1
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sgcommand:abydos_cartouche"
+        }
+      ]
     }
   ],
   "random_sequence": "sgcommand:chests/jaffa_camp"

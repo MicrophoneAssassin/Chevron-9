@@ -4,6 +4,8 @@ import com.mojang.logging.LogUtils;
 import dev.sgcommand.combat.ModArmorMaterials;
 import dev.sgcommand.combat.ModDataComponents;
 import dev.sgcommand.combat.ModEffects;
+import dev.sgcommand.combat.Tier3Events;
+import dev.sgcommand.event.ColdExposure;
 import dev.sgcommand.event.SgcCommand;
 import dev.sgcommand.event.SgcSpawn;
 import dev.sgcommand.network.ModNetwork;
@@ -52,6 +54,8 @@ public class SGCommand {
         NeoForge.EVENT_BUS.addListener(SgcSpawn::onRespawnPosition);
         NeoForge.EVENT_BUS.addListener(SgcCommand::register);
         SkillEvents.register(NeoForge.EVENT_BUS);
+        Tier3Events.register(NeoForge.EVENT_BUS);
+        ColdExposure.register(NeoForge.EVENT_BUS);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

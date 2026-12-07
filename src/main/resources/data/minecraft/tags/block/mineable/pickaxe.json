@@ -1,1 +1,13 @@
-{"values": ["sgcommand:naquadah_block", "sgcommand:naquadah_ore", "sgcommand:sandstone_naquadah_ore", "sgcommand:stargate", "sgcommand:stargate_frame", "sgcommand:dhd", "sgcommand:iris_control", "sgcommand:sgc_elevator"]}
+{
+  "values": [
+    "sgcommand:naquadah_block",
+    "sgcommand:naquadah_ore",
+    "sgcommand:sandstone_naquadah_ore",
+    "sgcommand:stargate",
+    "sgcommand:stargate_frame",
+    "sgcommand:dhd",
+    "sgcommand:iris_control",
+    "sgcommand:sgc_elevator",
+    "sgcommand:research_lab"
+  ]
+}

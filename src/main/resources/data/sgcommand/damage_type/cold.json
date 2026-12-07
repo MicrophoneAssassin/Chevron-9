@@ -1,0 +1,6 @@
+{
+  "message_id": "sgcommand.cold",
+  "scaling": "never",
+  "exhaustion": 0.0,
+  "effects": "freezing"
+}

@@ -14,6 +14,10 @@ public final class ModDamageTypes {
     public static final ResourceKey<DamageType> BULLET = key("bullet");
     public static final ResourceKey<DamageType> STAFF_BLAST = key("staff_blast");
     public static final ResourceKey<DamageType> ZAT = key("zat");
+    /** Goa'uld hand device wave. Not ranged: a personal shield doesn't stop it. */
+    public static final ResourceKey<DamageType> HAND_DEVICE = key("hand_device");
+    /** The ice world's cold, for players without warm clothes. */
+    public static final ResourceKey<DamageType> COLD = key("cold");
     /** Every hitscan damage type. Counts as ranged for Marksmanship XP and perks. */
     public static final TagKey<DamageType> RANGED = TagKey.create(Registries.DAMAGE_TYPE, SGCommand.id("ranged"));
 
@@ -21,6 +25,11 @@ public final class ModDamageTypes {
 
     private static ResourceKey<DamageType> key(String name) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, SGCommand.id(name));
+    }
+
+    /** Damage with no attacker (weather, hazards). */
+    public static DamageSource environment(Level level, ResourceKey<DamageType> type) {
+        return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(type));
     }
 
     public static DamageSource source(Level level, ResourceKey<DamageType> type, Entity shooter) {

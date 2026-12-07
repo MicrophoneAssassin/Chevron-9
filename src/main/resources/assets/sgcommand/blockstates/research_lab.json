@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sgcommand:block/research_lab"
+    },
+    "facing=east": {
+      "model": "sgcommand:block/research_lab",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sgcommand:block/research_lab",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sgcommand:block/research_lab",
+      "y": 270
+    }
+  }
+}

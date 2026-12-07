@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "sgcommand:block/research_lab_top",
+    "front": "sgcommand:block/research_lab_front",
+    "side": "sgcommand:block/research_lab_side"
+  }
+}

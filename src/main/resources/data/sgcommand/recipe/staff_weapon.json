@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  B",
+    " G ",
+    "G  "
+  ],
+  "key": {
+    "B": {
+      "item": "sgcommand:naquadah_block"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "sgcommand:staff_weapon",
+    "count": 1
+  }
+}

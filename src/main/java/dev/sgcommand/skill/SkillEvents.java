@@ -1,5 +1,7 @@
 package dev.sgcommand.skill;
 
+import dev.sgcommand.combat.Hitscan;
+import dev.sgcommand.combat.ModDamageTypes;
 import dev.sgcommand.gate.Planet;
 import dev.sgcommand.registry.ModBlocks;
 import dev.sgcommand.registry.ModItems;
@@ -96,11 +98,12 @@ public final class SkillEvents {
     // ---------------------------------------------------------------- combat
 
     private static boolean isRanged(DamageSource source) {
-        return source.getDirectEntity() instanceof Projectile && source.getDirectEntity() != source.getEntity();
+        return source.is(ModDamageTypes.RANGED)
+                || (source.getDirectEntity() instanceof Projectile && source.getDirectEntity() != source.getEntity());
     }
 
     private static boolean isMelee(DamageSource source, Entity attacker) {
-        return source.getDirectEntity() == attacker;
+        return source.getDirectEntity() == attacker && !source.is(ModDamageTypes.RANGED);
     }
 
     /** Damage with no attacker behind it: falling, fire, lava, drowning, freezing, cactus, starving and so on. */
@@ -121,7 +124,10 @@ public final class SkillEvents {
         if (source.getEntity() instanceof ServerPlayer attacker && attacker != target) {
             if (isRanged(source)) {
                 multiplier += 0.01f * Perk.STEADY_AIM.perRank * SkillManager.rank(attacker, Perk.STEADY_AIM);
-                if (isHeadHit(source.getDirectEntity(), target)) {
+                boolean head = Hitscan.currentHit != null
+                        ? Hitscan.currentHit.y >= target.getEyeY() - 0.35
+                        : isHeadHit(source.getDirectEntity(), target);
+                if (head) {
                     multiplier += 0.01f * Perk.HEADHUNTER.perRank * SkillManager.rank(attacker, Perk.HEADHUNTER);
                 }
             } else if (isMelee(source, attacker)) {

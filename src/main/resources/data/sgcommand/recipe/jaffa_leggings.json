@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "NGN",
+    "N N",
+    "N N"
+  ],
+  "key": {
+    "N": {
+      "item": "sgcommand:naquadah_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "sgcommand:jaffa_leggings",
+    "count": 1
+  }
+}

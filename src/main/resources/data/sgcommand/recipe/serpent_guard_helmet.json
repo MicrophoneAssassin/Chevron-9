@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GNG",
+    "NHN",
+    " E "
+  ],
+  "key": {
+    "N": {
+      "item": "sgcommand:naquadah_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "H": {
+      "item": "sgcommand:jaffa_helmet"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "id": "sgcommand:serpent_guard_helmet",
+    "count": 1
+  }
+}

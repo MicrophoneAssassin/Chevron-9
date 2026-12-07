@@ -1,6 +1,7 @@
 package dev.sgcommand.registry;
 
 import dev.sgcommand.SGCommand;
+import dev.sgcommand.block.C4Block;
 import dev.sgcommand.block.DhdBlock;
 import dev.sgcommand.block.InfirmaryBedBlock;
 import dev.sgcommand.block.IrisControlBlock;
@@ -90,6 +91,15 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.METAL)
                     .lightLevel(s -> 6));
+
+    /** A brick of C4. Set off with a Detonator or by another explosion. */
+    public static final DeferredBlock<C4Block> C4 = BLOCKS.registerBlock("c4", C4Block::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(0.5f, 0.0f)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY));
 
     private static BlockBehaviour.Properties gateProperties() {
         return BlockBehaviour.Properties.of()

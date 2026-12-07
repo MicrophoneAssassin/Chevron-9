@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "sgcommand:bullet",
+    "sgcommand:staff_blast",
+    "sgcommand:zat"
+  ]
+}

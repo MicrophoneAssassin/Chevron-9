@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "sgcommand:block/c4"
+    },
+    "facing=down": {
+      "model": "sgcommand:block/c4",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "sgcommand:block/c4",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "sgcommand:block/c4",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sgcommand:block/c4",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "sgcommand:block/c4",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

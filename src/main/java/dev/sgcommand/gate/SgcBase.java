@@ -2,6 +2,8 @@ package dev.sgcommand.gate;
 
 import dev.sgcommand.blockentity.StargateBlockEntity;
 import dev.sgcommand.registry.ModBlocks;
+import dev.sgcommand.registry.ModItems;
+import dev.sgcommand.research.ResearchLabBlock;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,7 +11,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.decoration.ItemFrame;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.GrindstoneBlock;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -18,6 +29,7 @@ import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -87,6 +99,10 @@ public final class SgcBase {
         }
         if (level.getBlockEntity(GATE) instanceof StargateBlockEntity old) {
             old.removeIrisSilently();
+        }
+        AABB bounds = new AABB(MIN_X, MIN_Y, MIN_Z, MAX_X + 1, MAX_Y + 1, MAX_Z + 1);
+        for (Entity e : level.getEntitiesOfClass(Entity.class, bounds, e -> e instanceof ArmorStand || e instanceof ItemFrame)) {
+            e.discard();
         }
         BlockState stone = Blocks.STONE.defaultBlockState();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
@@ -245,19 +261,69 @@ public final class SgcBase {
         }
         b.sign(22, FLOOR + 2, 1, Direction.NORTH, "sgcommand.sign.quarters", null);
 
-        // Armory and research lab: empty for now, fitted out in later milestones.
-        b.room(30, -9, 40, -3, FLOOR, 4, CONCRETE, ANDESITE, LIGHT_CONCRETE);
-        b.door(35, -2);
-        b.sign(36, FLOOR + 2, -1, Direction.SOUTH, "sgcommand.sign.armory", "sgcommand.sign.coming_soon");
-        b.room(30, 3, 40, 9, FLOOR, 4, CONCRETE, ANDESITE, LIGHT_CONCRETE);
-        b.door(35, 2);
-        b.sign(36, FLOOR + 2, 1, Direction.NORTH, "sgcommand.sign.lab", "sgcommand.sign.coming_soon");
+        armory(b);
+        researchWing(b);
 
         // Surface elevator at the east end of the corridor.
         b.set(ELEVATOR, ModBlocks.SGC_ELEVATOR.get().defaultBlockState());
         b.sign(44, FLOOR + 3, 0, Direction.WEST, "sgcommand.sign.elevator", null);
         // Gate room sign by the blast door.
         b.sign(10, FLOOR + 4, -1, Direction.EAST, "sgcommand.sign.gate_room", null);
+    }
+
+    /**
+     * Armory (north side, interior x 30..40, z -9..-3): ammo lockers and gear on mannequins along the
+     * back wall, workbenches on the east wall and a short firing range with targets on the west wall.
+     */
+    private static void armory(Builder b) {
+        b.room(30, -9, 40, -3, FLOOR, 4, CONCRETE, ANDESITE, LIGHT_CONCRETE);
+        b.door(35, -2);
+        b.sign(36, FLOOR + 2, -1, Direction.SOUTH, "sgcommand.sign.armory", null);
+        // Ammo lockers with their contents labelled in frames above them.
+        b.chest(33, -9, Direction.SOUTH, "chests/sgc_armory");
+        b.chest(37, -9, Direction.SOUTH, "chests/sgc_armory");
+        b.frame(33, FLOOR + 2, -9, Direction.SOUTH, new ItemStack(ModItems.PISTOL_ROUNDS.get()));
+        b.frame(37, FLOOR + 2, -9, Direction.SOUTH, new ItemStack(ModItems.SMG_ROUNDS.get()));
+        // Mannequins: SGC field kit, and a captured set of Jaffa armor.
+        b.mannequin(35, -9, ModItems.SGC_HELMET.get(), ModItems.SGC_VEST.get(), ModItems.SGC_TROUSERS.get(), ModItems.SGC_BOOTS.get());
+        b.mannequin(39, -9, ModItems.JAFFA_HELMET.get(), ModItems.JAFFA_CHESTPLATE.get(), ModItems.JAFFA_LEGGINGS.get(), ModItems.JAFFA_BOOTS.get());
+        // Workbenches.
+        b.set(40, FLOOR + 1, -7, Blocks.CRAFTING_TABLE.defaultBlockState());
+        b.set(40, FLOOR + 1, -6, Blocks.SMITHING_TABLE.defaultBlockState());
+        b.set(40, FLOOR + 1, -5, Blocks.ANVIL.defaultBlockState().setValue(AnvilBlock.FACING, Direction.NORTH));
+        b.set(40, FLOOR + 1, -4, Blocks.GRINDSTONE.defaultBlockState()
+                .setValue(GrindstoneBlock.FACE, AttachFace.FLOOR).setValue(GrindstoneBlock.FACING, Direction.WEST));
+        // Firing range: targets on the west wall, a yellow line to shoot from.
+        for (int z : new int[] {-8, -6, -4}) {
+            b.set(30, FLOOR + 2, z, Blocks.TARGET.defaultBlockState());
+            b.set(30, FLOOR + 1, z, Blocks.HAY_BLOCK.defaultBlockState());
+        }
+        for (int z = -9; z <= -3; z++) {
+            b.set(34, FLOOR, z, Blocks.YELLOW_CONCRETE.defaultBlockState());
+        }
+    }
+
+    /**
+     * Research lab (south side, interior x 30..40, z 3..9): two research stations on the back wall,
+     * a supply chest with naquadah to run them, bookshelves, a lectern and a map table.
+     */
+    private static void researchWing(Builder b) {
+        b.room(30, 3, 40, 9, FLOOR, 4, CONCRETE, Blocks.SMOOTH_QUARTZ.defaultBlockState(), WHITE);
+        b.door(35, 2);
+        b.sign(36, FLOOR + 2, 1, Direction.NORTH, "sgcommand.sign.lab", null);
+        BlockState lab = ModBlocks.RESEARCH_LAB.get().defaultBlockState().setValue(ResearchLabBlock.FACING, Direction.NORTH);
+        b.set(33, FLOOR + 1, 9, lab);
+        b.set(37, FLOOR + 1, 9, lab);
+        b.set(35, FLOOR + 1, 9, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
+        b.chest(40, 8, Direction.WEST, "chests/sgc_research");
+        for (int z = 4; z <= 8; z++) {
+            b.set(30, FLOOR + 1, z, Blocks.BOOKSHELF.defaultBlockState());
+            b.set(30, FLOOR + 2, z, Blocks.BOOKSHELF.defaultBlockState());
+        }
+        b.set(40, FLOOR + 1, 5, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, Direction.WEST));
+        b.set(40, FLOOR + 1, 4, Blocks.CARTOGRAPHY_TABLE.defaultBlockState());
+        b.set(35, FLOOR + 1, 6, Blocks.WHITE_CONCRETE.defaultBlockState());
+        b.set(35, FLOOR + 2, 6, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
     }
 
     // ---------------------------------------------------------------- building helpers
@@ -303,6 +369,31 @@ public final class SgcBase {
                     }
                 }
             }
+        }
+
+        /** A loot chest at floor level, filled the first time someone opens it. */
+        void chest(int x, int z, Direction facing, String table) {
+            SiteKit.chest(level, new BlockPos(x, FLOOR + 1, z), facing, SiteKit.loot(table));
+        }
+
+        /** An item frame in the block at (x, y, z), hung on the wall behind it and facing {@code facing}. */
+        void frame(int x, int y, int z, Direction facing, ItemStack stack) {
+            ItemFrame frame = new ItemFrame(level, new BlockPos(x, y, z), facing);
+            frame.setItem(stack, false);
+            level.addFreshEntity(frame);
+        }
+
+        /** An armor stand on the floor at (x, z), facing south, wearing the given set. */
+        void mannequin(int x, int z, Item head, Item chest, Item legs, Item feet) {
+            ArmorStand stand = new ArmorStand(level, x + 0.5, FLOOR + 1, z + 0.5);
+            stand.setYRot(0.0f);
+            stand.setYBodyRot(0.0f);
+            stand.setYHeadRot(0.0f);
+            stand.setItemSlot(EquipmentSlot.HEAD, new ItemStack(head));
+            stand.setItemSlot(EquipmentSlot.CHEST, new ItemStack(chest));
+            stand.setItemSlot(EquipmentSlot.LEGS, new ItemStack(legs));
+            stand.setItemSlot(EquipmentSlot.FEET, new ItemStack(feet));
+            level.addFreshEntity(stand);
         }
 
         /** A one-wide, two-high doorway at floor level through the wall at (x, z). */

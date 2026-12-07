@@ -67,6 +67,8 @@ Template build files come from the NeoForge MDK (see `TEMPLATE_LICENSE.txt`).
 - **Iris on other gates:** craft an **Iris** and use it on any part of a gate's ring, then place an **Iris Control** within 16 blocks.
 - **Infirmary:** right-click an **Infirmary Bed** to clear harmful effects and regenerate fast.
 - **Quarters:** sleeping in (or right-clicking) a bunk sets your respawn point in the SGC.
+- **Armory:** two ammo lockers (filled once, the first time they're opened), mannequins in SGC and Jaffa armor, a crafting table, smithing table, anvil and grindstone, and a firing range with targets.
+- **Research lab:** two research stations, a supply chest with naquadah to run them, bookshelves, a lectern and a cartography table.
 - **Operator commands:** `/sgc rebuild` tears the base down and builds it again from the current code (anything placed inside is cleared). `/sgc tp` takes you to the SGC spawn point.
 - **Cheyenne Mountain Elevator:** the panel at the end of the corridor takes you up to Earth (back to where you came down, or the world spawn). A craftable one on Earth takes you down to the SGC.
 

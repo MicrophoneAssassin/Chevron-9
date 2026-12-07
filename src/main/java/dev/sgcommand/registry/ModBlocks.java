@@ -2,6 +2,9 @@ package dev.sgcommand.registry;
 
 import dev.sgcommand.SGCommand;
 import dev.sgcommand.block.DhdBlock;
+import dev.sgcommand.block.InfirmaryBedBlock;
+import dev.sgcommand.block.IrisControlBlock;
+import dev.sgcommand.block.SgcElevatorBlock;
 import dev.sgcommand.block.StargateBlock;
 import dev.sgcommand.block.StargateFrameBlock;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -61,6 +64,32 @@ public final class ModBlocks {
                     .noOcclusion()
                     .lightLevel(s -> 5)
                     .pushReaction(PushReaction.BLOCK));
+
+    /** Opens and closes the iris of the nearest gate. */
+    public static final DeferredBlock<IrisControlBlock> IRIS_CONTROL = BLOCKS.registerBlock("iris_control", IrisControlBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.5f, 6.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL)
+                    .lightLevel(s -> 4));
+
+    /** Infirmary bed: clears harmful effects and heals fast. */
+    public static final DeferredBlock<InfirmaryBedBlock> INFIRMARY_BED = BLOCKS.registerBlock("infirmary_bed", InfirmaryBedBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SNOW)
+                    .strength(2.0f, 3.0f)
+                    .sound(SoundType.WOOL)
+                    .noOcclusion());
+
+    /** Elevator between Earth's surface and the SGC. */
+    public static final DeferredBlock<SgcElevatorBlock> SGC_ELEVATOR = BLOCKS.registerBlock("sgc_elevator", SgcElevatorBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(5.0f, 6.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL)
+                    .lightLevel(s -> 6));
 
     private static BlockBehaviour.Properties gateProperties() {
         return BlockBehaviour.Properties.of()

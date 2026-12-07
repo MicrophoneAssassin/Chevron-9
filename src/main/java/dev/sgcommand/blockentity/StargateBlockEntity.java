@@ -30,6 +30,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -49,6 +51,8 @@ public class StargateBlockEntity extends BlockEntity {
     public static final int OPENING_TICKS = 40;
     public static final int CLOSING_TICKS = 20;
     public static final int FAIL_TICKS = 40;
+    /** How long the iris blades take to close or open. */
+    public static final int IRIS_TICKS = 15;
 
     private List<Integer> address = List.of();
     private GateState state = GateState.IDLE;
@@ -60,6 +64,9 @@ public class StargateBlockEntity extends BlockEntity {
     @Nullable private BlockPos remotePos;
     private long openUntil;
     private boolean registered;
+    private boolean hasIris;
+    private boolean irisClosed;
+    private long irisChangedAt = -1000;
 
     public StargateBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.STARGATE.get(), pos, blockState);
@@ -72,6 +79,9 @@ public class StargateBlockEntity extends BlockEntity {
     public long getStateStart() { return stateStart; }
     public int getChevrons() { return chevrons; }
     public boolean isOutgoing() { return outgoing; }
+    public boolean hasIris() { return hasIris; }
+    public boolean isIrisClosed() { return hasIris && irisClosed; }
+    public long getIrisChangedAt() { return irisChangedAt; }
 
     public Direction getFacing() {
         return getBlockState().getValue(StargateBlock.FACING);
@@ -133,6 +143,29 @@ public class StargateBlockEntity extends BlockEntity {
         if (Glyphs.isValidAddress(address)) {
             GateNetwork.get(level.getServer()).remove(address, level.dimension(), worldPosition);
         }
+    }
+
+    // ---------------------------------------------------------------- iris
+
+    /** Fits an iris (open). Returns false if the gate already has one. */
+    public boolean installIris() {
+        if (hasIris) {
+            return false;
+        }
+        hasIris = true;
+        irisClosed = false;
+        irisChangedAt = level != null ? level.getGameTime() - IRIS_TICKS : 0;
+        sync();
+        return true;
+    }
+
+    /** Opens or closes the iris. Returns the new state (true = closed). */
+    public boolean toggleIris() {
+        irisClosed = !irisClosed;
+        irisChangedAt = level != null ? level.getGameTime() : 0;
+        playSound(irisClosed ? SoundEvents.PISTON_CONTRACT : SoundEvents.PISTON_EXTEND, 1.5f, 0.6f);
+        sync();
+        return irisClosed;
     }
 
     // ---------------------------------------------------------------- player actions (from the DHD)
@@ -324,6 +357,9 @@ public class StargateBlockEntity extends BlockEntity {
 
     /** The unstable vortex vaporises anything standing right in front of the gate as it opens. */
     private void kawoosh(ServerLevel level, long elapsed) {
+        if (isIrisClosed()) {
+            return; // the vortex forms behind the iris
+        }
         if (elapsed < 6 || elapsed > 22 || elapsed % 2 != 0) {
             return;
         }
@@ -349,6 +385,10 @@ public class StargateBlockEntity extends BlockEntity {
             disconnect(level);
             return;
         }
+        if (dest.isIrisClosed()) {
+            hitIris(travellers, facing, dest);
+            return;
+        }
         Direction destFacing = dest.getFacing();
         Vec3 arrive = GateShape.arrivalPoint(remotePos, destFacing);
         for (Entity e : travellers) {
@@ -356,6 +396,46 @@ public class StargateBlockEntity extends BlockEntity {
         }
         playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.6f);
         dest.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.6f);
+    }
+
+    /**
+     * The far side's iris is shut. Players (and their pets) are thrown back out of the horizon with a
+     * warning; anything else is destroyed against the iris, as in the show, unless the config lets it through.
+     */
+    private void hitIris(List<Entity> travellers, Direction facing, StargateBlockEntity dest) {
+        boolean destroy = SGConfig.IRIS_BLOCKS_MOBS.getAsBoolean();
+        boolean anyHit = false;
+        for (Entity e : travellers) {
+            boolean protectedEntity = e instanceof Player
+                    || (e instanceof OwnableEntity pet && pet.getOwnerUUID() != null);
+            if (protectedEntity || !destroy) {
+                if (protectedEntity) {
+                    e.setDeltaMovement(GateShape.forward(facing).scale(0.9).add(0, 0.3, 0));
+                    e.hurtMarked = true;
+                    if (e instanceof Player player) {
+                        player.displayClientMessage(Component.translatable("sgcommand.message.iris_closed_remote"), true);
+                    }
+                    continue;
+                }
+                // Config allows non-players through a closed iris.
+                Direction destFacing = dest.getFacing();
+                Vec3 arrive = GateShape.arrivalPoint(dest.getBlockPos(), destFacing);
+                if (dest.getLevel() instanceof ServerLevel destLevel) {
+                    e.teleportTo(destLevel, arrive.x, arrive.y, arrive.z, Set.of(), destFacing.toYRot(), e.getXRot());
+                }
+                continue;
+            }
+            anyHit = true;
+            if (e instanceof LivingEntity living) {
+                living.kill();
+            } else {
+                e.discard();
+            }
+        }
+        if (anyHit) {
+            dest.playSound(SoundEvents.ANVIL_LAND, 1.0f, 0.5f);
+            playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.6f);
+        }
     }
 
     // ---------------------------------------------------------------- helpers
@@ -396,6 +476,9 @@ public class StargateBlockEntity extends BlockEntity {
         tag.putBoolean("Outgoing", outgoing);
         tag.putIntArray("Dialing", Glyphs.toArray(dialing));
         tag.putLong("OpenUntil", openUntil);
+        tag.putBoolean("HasIris", hasIris);
+        tag.putBoolean("IrisClosed", irisClosed);
+        tag.putLong("IrisChangedAt", irisChangedAt);
         if (remoteDim != null && remotePos != null) {
             tag.putString("RemoteDim", remoteDim.location().toString());
             tag.putLong("RemotePos", remotePos.asLong());
@@ -416,6 +499,9 @@ public class StargateBlockEntity extends BlockEntity {
         outgoing = tag.getBoolean("Outgoing");
         dialing = Glyphs.fromArray(tag.getIntArray("Dialing"));
         openUntil = tag.getLong("OpenUntil");
+        hasIris = tag.getBoolean("HasIris");
+        irisClosed = tag.getBoolean("IrisClosed");
+        irisChangedAt = tag.contains("IrisChangedAt") ? tag.getLong("IrisChangedAt") : -1000;
         ResourceLocation dim = tag.contains("RemoteDim") ? ResourceLocation.tryParse(tag.getString("RemoteDim")) : null;
         if (dim != null) {
             remoteDim = ResourceKey.create(Registries.DIMENSION, dim);

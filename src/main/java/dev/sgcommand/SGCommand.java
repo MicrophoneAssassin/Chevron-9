@@ -1,6 +1,7 @@
 package dev.sgcommand;
 
 import com.mojang.logging.LogUtils;
+import dev.sgcommand.event.SgcSpawn;
 import dev.sgcommand.network.ModNetwork;
 import dev.sgcommand.registry.ModBlockEntities;
 import dev.sgcommand.registry.ModBlocks;
@@ -13,6 +14,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 /** Entry point for Stargate Command. Registers every registry and the common config. */
@@ -31,6 +33,9 @@ public class SGCommand {
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(ModNetwork::register);
         modContainer.registerConfig(ModConfig.Type.COMMON, SGConfig.SPEC);
+
+        NeoForge.EVENT_BUS.addListener(SgcSpawn::onLogin);
+        NeoForge.EVENT_BUS.addListener(SgcSpawn::onRespawnPosition);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

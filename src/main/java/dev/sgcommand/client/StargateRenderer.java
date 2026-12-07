@@ -64,9 +64,14 @@ public class StargateRenderer implements BlockEntityRenderer<StargateBlockEntity
         drawGlyphTrack(ring, p, light, spin);
         drawChevrons(ring, p, light, gate.getChevrons(), state, elapsed);
 
+        float iris = irisProgress(gate, time);
+        if (iris > 0.01f) {
+            drawIris(ring, p, light, iris);
+        }
+
         if (state.hasHorizon()) {
             VertexConsumer horizon = buffers.getBuffer(RenderType.entityTranslucent(HORIZON_TEX));
-            drawHorizon(horizon, p, state, elapsed, time);
+            drawHorizon(horizon, p, state, elapsed, time, iris < 0.5f);
         }
         pose.popPose();
     }
@@ -176,9 +181,43 @@ public class StargateRenderer implements BlockEntityRenderer<StargateBlockEntity
         }
     }
 
+    // ---------------------------------------------------------------- iris
+
+    /** 0 = fully open, 1 = fully closed, animated over {@link StargateBlockEntity#IRIS_TICKS}. */
+    private static float irisProgress(StargateBlockEntity gate, float time) {
+        if (!gate.hasIris()) {
+            return 0.0f;
+        }
+        float t = Math.max(0.0f, Math.min(1.0f, (time - gate.getIrisChangedAt()) / StargateBlockEntity.IRIS_TICKS));
+        return gate.isIrisClosed() ? t : 1.0f - t;
+    }
+
+    /** Twelve overlapping blades that sweep in from the ring to the centre, drawn on both faces. */
+    private static void drawIris(VertexConsumer vc, PoseStack.Pose p, int light, float progress) {
+        final int blades = 12;
+        float outer = R_IN + 0.2f; // tucked inside the ring body
+        float inner = outer * (1.0f - progress);
+        float twist = (1.0f - progress) * 0.9f;
+        float step = (float) (2 * Math.PI / blades);
+        for (int i = 0; i < blades; i++) {
+            float a0 = i * step;
+            float a1 = a0 + step * 1.15f;
+            float shade = i % 2 == 0 ? 0.6f : 0.52f;
+            float depth = 0.12f + i * 0.002f;
+            for (float z : new float[] {depth, -depth}) {
+                quad(vc, p, light, shade, shade, shade * 1.05f, 1,
+                        outer * cos(a0), outer * sin(a0), z, 0, 0,
+                        outer * cos(a1), outer * sin(a1), z, 1, 0,
+                        inner * cos(a1 + twist), inner * sin(a1 + twist), z, 1, 1,
+                        inner * cos(a0 + twist), inner * sin(a0 + twist), z, 0, 1,
+                        0, 0, Math.signum(z));
+            }
+        }
+    }
+
     // ---------------------------------------------------------------- event horizon
 
-    private static void drawHorizon(VertexConsumer vc, PoseStack.Pose p, GateState state, float elapsed, float time) {
+    private static void drawHorizon(VertexConsumer vc, PoseStack.Pose p, GateState state, float elapsed, float time, boolean allowKawoosh) {
         final int rings = 12;
         final int segs = 40;
         final float radius = (float) GateShape.HORIZON_RADIUS + 0.02f;
@@ -187,7 +226,7 @@ public class StargateRenderer implements BlockEntityRenderer<StargateBlockEntity
         float kawoosh = 0.0f;
         if (state == GateState.OPENING) {
             // Bulges out to ~4.5 blocks and snaps back.
-            if (elapsed < 20) {
+            if (elapsed < 20 && allowKawoosh) {
                 kawoosh = 4.5f * (float) Math.sin(Math.PI * elapsed / 20.0);
             }
             alpha = Math.min(0.92f, 0.3f + elapsed / 10.0f);

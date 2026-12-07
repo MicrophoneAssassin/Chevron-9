@@ -9,6 +9,7 @@ import dev.sgcommand.gate.GateState;
 import dev.sgcommand.gate.Glyphs;
 import dev.sgcommand.gate.Planet;
 import dev.sgcommand.gate.PlanetSites;
+import dev.sgcommand.gate.SgcBase;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.AABB;
@@ -130,6 +131,47 @@ public final class GateTests {
                 })
                 .thenExecute(() -> {
                     SGCommand.LOGGER.info("[GateTests] pig reached Abydos; site at {}", GateNetwork.get(server).planetSite(Planet.ABYDOS.id()));
+                    a.closeFromDhd(helper.getLevel());
+                })
+                .thenWaitUntil(() -> helper.assertTrue(a.getState() == GateState.IDLE, "gate should close"))
+                .thenSucceed();
+    }
+
+    /**
+     * Optional for the same reason as the Abydos test: dials the SGC, checks the base was built with
+     * a DHD, iris control and an iris, then closes the iris and checks a pig is stopped by it.
+     */
+    @GameTest(template = AREA, timeoutTicks = 600, required = false)
+    public static void dialSgcBuildsBaseAndIrisStopsPig(GameTestHelper helper) {
+        floor(helper);
+        StargateBlockEntity a = placeGate(helper, GATE_A);
+        MinecraftServer server = helper.getLevel().getServer();
+        helper.assertTrue(a.startDialing(Planet.SGC.address()) == null, "dialing the SGC should start");
+        AtomicReference<Pig> pig = new AtomicReference<>();
+
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(a.getState() == GateState.OPEN, "gate should open to the SGC, is " + a.getState()))
+                .thenExecute(() -> {
+                    ServerLevel sgc = server.getLevel(Planet.SGC.dimension());
+                    helper.assertTrue(sgc != null, "SGC dimension should exist");
+                    helper.assertTrue(SgcBase.GATE.equals(GateNetwork.get(server).planetSite(Planet.SGC.id())), "SGC site should be recorded");
+                    helper.assertTrue(sgc.getBlockEntity(SgcBase.GATE) instanceof StargateBlockEntity g && g.hasIris(), "SGC gate should have an iris");
+                    helper.assertTrue(sgc.getBlockState(SgcBase.DHD).is(ModBlocks.DHD.get()), "control room should have a DHD");
+                    helper.assertTrue(sgc.getBlockState(SgcBase.IRIS_CONTROL).is(ModBlocks.IRIS_CONTROL.get()), "control room should have an iris control");
+                    helper.assertTrue(sgc.getBlockState(SgcBase.ELEVATOR).is(ModBlocks.SGC_ELEVATOR.get()), "corridor should end in the elevator");
+                    StargateBlockEntity sgcGate = (StargateBlockEntity) sgc.getBlockEntity(SgcBase.GATE);
+                    if (!sgcGate.isIrisClosed()) {
+                        sgcGate.toggleIris();
+                    }
+                    pig.set(helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(4.5, 2.0, 3.5)));
+                })
+                .thenWaitUntil(() -> helper.assertTrue(!pig.get().isAlive(), "pig should be stopped by the closed iris"))
+                .thenExecute(() -> {
+                    ServerLevel sgc = server.getLevel(Planet.SGC.dimension());
+                    Vec3 arrival = GateShape.arrivalPoint(SgcBase.GATE, Direction.SOUTH);
+                    helper.assertTrue(sgc.getEntitiesOfClass(Pig.class, new AABB(arrival, arrival).inflate(3)).isEmpty(),
+                            "no pig should arrive in the SGC");
+                    ((StargateBlockEntity) sgc.getBlockEntity(SgcBase.GATE)).toggleIris();
                     a.closeFromDhd(helper.getLevel());
                 })
                 .thenWaitUntil(() -> helper.assertTrue(a.getState() == GateState.IDLE, "gate should close"))

@@ -35,9 +35,11 @@ public final class PlanetSites {
         }
         GateNetwork net = GateNetwork.get(server);
         BlockPos base = net.planetSite(planet.id());
-        if (base == null) {
+        boolean fresh = base == null;
+        if (fresh) {
             base = switch (planet.site()) {
                 case PYRAMID -> Pyramid.build(level, BlockPos.ZERO);
+                case SGC -> SgcBase.build(level);
             };
             net.setPlanetSite(planet.id(), base);
             SGCommand.LOGGER.info("Built the {} gate site at {}", planet.id(), base.toShortString());
@@ -48,6 +50,9 @@ public final class PlanetSites {
         }
         if (level.getBlockEntity(base) instanceof StargateBlockEntity gate) {
             gate.assignAddress(level, planet.address());
+            if (fresh && planet.site() == Planet.SiteType.SGC) {
+                gate.installIris();
+            }
             return net.lookup(planet.address());
         }
         return null;

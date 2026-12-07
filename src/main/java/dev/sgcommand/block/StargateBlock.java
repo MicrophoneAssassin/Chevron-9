@@ -5,6 +5,8 @@ import dev.sgcommand.blockentity.StargateBlockEntity;
 import dev.sgcommand.gate.GateShape;
 import dev.sgcommand.registry.ModBlockEntities;
 import dev.sgcommand.registry.ModBlocks;
+import dev.sgcommand.registry.ModItems;
+import net.minecraft.world.item.ItemStack;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -92,6 +94,9 @@ public class StargateBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level instanceof ServerLevel serverLevel) {
             if (level.getBlockEntity(pos) instanceof StargateBlockEntity gate) {
+                if (gate.hasIris()) {
+                    Block.popResource(level, pos, new ItemStack(ModItems.IRIS.get()));
+                }
                 gate.onBroken(serverLevel);
             }
             Direction facing = state.getValue(FACING);

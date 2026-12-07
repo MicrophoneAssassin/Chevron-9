@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [ "WWW", "IGI" ],
+  "key": {
+    "W": { "item": "minecraft:white_wool" },
+    "I": { "item": "minecraft:iron_ingot" },
+    "G": { "item": "minecraft:glistering_melon_slice" }
+  },
+  "result": { "id": "sgcommand:infirmary_bed", "count": 1 }
+}

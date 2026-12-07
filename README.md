@@ -40,6 +40,12 @@ src/main/resources/
 
 - [x] **M0** Project setup: mod id `sgcommand`, registries, creative tab, naquadah items and block
 - [x] **M1** Stargate + DHD, dialing, wormhole travel. Server logic covered by GameTests; playtested on 2026-12-06
+- [x] **M2** Abydos dimension: dry desert planet, naquadah ore, pyramid gate site built on first dial
+- [~] **M3** SGC base: its own dimension, base built in code, spawn/respawn there, iris, infirmary, surface elevator. Code done; needs a playtest
+- [ ] **M4** Skill system
+- [ ] **M5** Tier 1–2 gear
+- [ ] **M6** More worlds + research
+- [ ] **M7** Polish
 
 ## How to use a Stargate (M1)
 
@@ -49,11 +55,16 @@ src/main/resources/
 4. **Stand clear when the wormhole forms.** The kawoosh vaporises anything in front of the gate.
 5. Walk through. The bottom ring block is one block high, so jump onto it. Travel is one-way, from the dialing gate to the receiving gate.
 6. The wormhole closes after the configured time, or when you press **Shut Down** on the dialing side.
-- [x] **M2** Abydos dimension: dry desert planet, naquadah ore, pyramid gate site built on first dial
-- [ ] **M3** SGC base
-- [ ] **M4** Skill system
-- [ ] **M5** Tier 1–2 gear
-- [ ] **M6** More worlds + research
-- [ ] **M7** Polish
 
 Template build files come from the NeoForge MDK (see `TEMPLATE_LICENSE.txt`).
+
+## Stargate Command (M3)
+
+- The SGC is its own dimension: solid rock with the base carved into it. It is built the first time anyone needs it.
+- **Address:** 28-26-5-36-11-29 (it's in every DHD's address book as *Stargate Command*).
+- **Spawning:** brand-new players start in the SGC, and anyone without a bed or respawn anchor respawns there. Players who were already in the world keep their place. Both can be turned off in the config.
+- **Gate room and control room:** the gate has an iris. The control room above the window has the DHD and the **Iris Control** panel (right-click to open/close). A closed iris bounces players and pets back and destroys anything else that comes through (config `irisBlocksMobs`).
+- **Iris on other gates:** craft an **Iris** and use it on any part of a gate's ring, then place an **Iris Control** within 16 blocks.
+- **Infirmary:** right-click an **Infirmary Bed** to clear harmful effects and regenerate fast.
+- **Quarters:** sleeping in (or right-clicking) a bunk sets your respawn point in the SGC.
+- **Cheyenne Mountain Elevator:** the panel at the end of the corridor takes you up to Earth (back to where you came down, or the world spawn). A craftable one on Earth takes you down to the SGC.

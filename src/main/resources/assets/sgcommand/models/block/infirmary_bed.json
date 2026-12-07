@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "sgcommand:block/infirmary_bed_top",
+    "top": "sgcommand:block/infirmary_bed_top",
+    "side": "sgcommand:block/infirmary_bed_side",
+    "bottom": "minecraft:block/iron_block"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0], "to": [16, 9, 16],
+      "faces": {
+        "north": { "uv": [0, 7, 16, 16], "texture": "#side" },
+        "south": { "uv": [0, 7, 16, 16], "texture": "#side" },
+        "east":  { "uv": [0, 7, 16, 16], "texture": "#side" },
+        "west":  { "uv": [0, 7, 16, 16], "texture": "#side" },
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#top" }
+      }
+    }
+  ]
+}

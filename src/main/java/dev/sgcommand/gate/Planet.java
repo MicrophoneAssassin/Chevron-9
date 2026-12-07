@@ -13,14 +13,20 @@ import net.minecraft.world.level.Level;
  * someone dials it (see {@link PlanetSites}).
  */
 public record Planet(String id, ResourceKey<Level> dimension, List<Integer> address, SiteType site) {
-    public enum SiteType { PYRAMID }
+    public enum SiteType { PYRAMID, SGC }
 
     public static final Planet ABYDOS = new Planet("abydos",
             ResourceKey.create(Registries.DIMENSION, SGCommand.id("abydos")),
             List.of(27, 7, 15, 32, 12, 30),
             SiteType.PYRAMID);
 
-    public static final List<Planet> ALL = List.of(ABYDOS);
+    /** Stargate Command, Earth's gate. Its own dimension, a base carved into solid rock (see {@link SgcBase}). */
+    public static final Planet SGC = new Planet("sgc",
+            ResourceKey.create(Registries.DIMENSION, SGCommand.id("sgc")),
+            List.of(28, 26, 5, 36, 11, 29),
+            SiteType.SGC);
+
+    public static final List<Planet> ALL = List.of(SGC, ABYDOS);
 
     public Component displayName() {
         return Component.translatable("sgcommand.planet." + id);

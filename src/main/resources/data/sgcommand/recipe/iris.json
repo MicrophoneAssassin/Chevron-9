@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [ "NIN", "IPI", "NIN" ],
+  "key": {
+    "N": { "item": "sgcommand:naquadah_ingot" },
+    "I": { "item": "minecraft:iron_block" },
+    "P": { "item": "minecraft:piston" }
+  },
+  "result": { "id": "sgcommand:iris", "count": 1 }
+}

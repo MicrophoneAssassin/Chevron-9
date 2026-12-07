@@ -15,8 +15,21 @@ public final class SGConfig {
             .defineInRange("wormholeDurationSeconds", 120, 10, 2280);
 
     public static final ModConfigSpec.BooleanValue IRIS_BLOCKS_MOBS = BUILDER
-            .comment("Whether a closed iris stops hostile mobs coming through the gate.")
+            .comment("Whether a closed iris destroys mobs and items that come through the gate. Players and pets are always bounced back.")
             .define("irisBlocksMobs", true);
+
+    static {
+        BUILDER.pop();
+        BUILDER.push("sgc");
+    }
+
+    public static final ModConfigSpec.BooleanValue SPAWN_NEW_PLAYERS_AT_SGC = BUILDER
+            .comment("Whether brand-new players start the game inside Stargate Command.")
+            .define("spawnNewPlayersAtSgc", true);
+
+    public static final ModConfigSpec.BooleanValue RESPAWN_AT_SGC = BUILDER
+            .comment("Whether players with no bed or respawn anchor respawn in Stargate Command instead of the world spawn.")
+            .define("respawnAtSgc", true);
 
     static {
         BUILDER.pop();

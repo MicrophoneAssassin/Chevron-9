@@ -69,7 +69,8 @@ public final class Hitscan {
         Vec3 d = shot.end().subtract(shot.from());
         double len = d.length();
         Vec3 dir = d.normalize();
-        for (double t = 1.0; t < len; t += step) {
+        // Start a little way out so the trail doesn't cover the shooter's own view.
+        for (double t = 2.0; t < len; t += step) {
             Vec3 p = shot.from().add(dir.scale(t));
             level.sendParticles(particle, p.x, p.y, p.z, 1, 0, 0, 0, 0);
         }

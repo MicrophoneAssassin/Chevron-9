@@ -5,7 +5,14 @@ import dev.sgcommand.client.DhdScreen;
 import dev.sgcommand.client.JaffaRenderer;
 import dev.sgcommand.registry.ModEntities;
 import dev.sgcommand.client.SkillScreen;
+import dev.sgcommand.registry.ModItems;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
@@ -32,6 +39,7 @@ public class SGCommandClient {
         modEventBus.addListener(SGCommandClient::registerScreens);
         modEventBus.addListener(SGCommandClient::registerRenderers);
         modEventBus.addListener(SGCommandClient::registerKeys);
+        modEventBus.addListener(SGCommandClient::registerItemExtensions);
         NeoForge.EVENT_BUS.addListener(SGCommandClient::onClientTick);
     }
 
@@ -59,5 +67,15 @@ public class SGCommandClient {
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.STARGATE.get(), StargateRenderer::new);
         event.registerEntityRenderer(ModEntities.JAFFA.get(), JaffaRenderer::new);
+    }
+
+    /** Guns and the zat are held up and aimed with both arms in third person, like a loaded crossbow. */
+    private static void registerItemExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new IClientItemExtensions() {
+            @Override
+            public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
+                return HumanoidModel.ArmPose.CROSSBOW_HOLD;
+            }
+        }, ModItems.PISTOL.get(), ModItems.SMG.get(), ModItems.ZAT.get());
     }
 }

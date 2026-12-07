@@ -75,12 +75,13 @@ public class DhdScreen extends AbstractContainerScreen<DhdMenu> {
         int y = topPos + 136;
         for (int i = 0; i < Math.min(BOOK_ROWS, menu.book.size()); i++) {
             DhdMenu.BookEntry entry = menu.book.get(i);
-            addRenderableWidget(Button.builder(Component.literal(Glyphs.format(entry.address())), b -> {
+            Component tip = Component.literal(Glyphs.format(entry.address())).append("\n").append(entry.detail());
+            addRenderableWidget(Button.builder(entry.label(), b -> {
                 entered.clear();
                 entered.addAll(entry.address());
                 refresh();
             }).bounds(px, y, 110, 16)
-                    .tooltip(Tooltip.create(Component.literal(entry.dimension() + "\n" + entry.pos().toShortString())))
+                    .tooltip(Tooltip.create(tip))
                     .build());
             y += 18;
         }

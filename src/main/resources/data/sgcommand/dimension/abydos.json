@@ -1,0 +1,11 @@
+{
+  "type": "sgcommand:abydos",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "sgcommand:abydos",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "sgcommand:abydos_desert"
+    }
+  }
+}

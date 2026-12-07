@@ -4,7 +4,9 @@ import dev.sgcommand.SGCommand;
 import dev.sgcommand.block.DhdBlock;
 import dev.sgcommand.block.StargateBlock;
 import dev.sgcommand.block.StargateFrameBlock;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -22,6 +24,25 @@ public final class ModBlocks {
                     .strength(5.0f, 6.0f)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.METAL));
+
+    /** Naquadah ore. Only generates off-world (Abydos and later planets). */
+    public static final DeferredBlock<DropExperienceBlock> NAQUADAH_ORE = BLOCKS.registerBlock("naquadah_ore",
+            p -> new DropExperienceBlock(UniformInt.of(2, 5), p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .strength(4.5f, 3.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE)
+                    .lightLevel(s -> 3));
+
+    public static final DeferredBlock<DropExperienceBlock> SANDSTONE_NAQUADAH_ORE = BLOCKS.registerBlock("sandstone_naquadah_ore",
+            p -> new DropExperienceBlock(UniformInt.of(2, 5), p),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.SAND)
+                    .strength(3.0f, 3.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE)
+                    .lightLevel(s -> 3));
 
     /** Stargate controller (bottom-centre of the ring). */
     public static final DeferredBlock<StargateBlock> STARGATE = BLOCKS.registerBlock("stargate", StargateBlock::new,

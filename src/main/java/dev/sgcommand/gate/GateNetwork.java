@@ -27,6 +27,8 @@ public class GateNetwork extends SavedData {
     public record Entry(List<Integer> address, ResourceKey<Level> dimension, BlockPos pos) {}
 
     private final Map<List<Integer>, Entry> gates = new LinkedHashMap<>();
+    /** Planet id -> gate base position, for planets whose site has been built. */
+    private final Map<String, BlockPos> planetSites = new LinkedHashMap<>();
 
     public static GateNetwork get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
@@ -56,12 +58,23 @@ public class GateNetwork extends SavedData {
         }
     }
 
+    /** A random address that no gate uses and that isn't reserved for a planet. */
     public List<Integer> newAddress(RandomSource random) {
         List<Integer> address;
         do {
             address = Glyphs.random(random);
-        } while (gates.containsKey(address));
+        } while (gates.containsKey(address) || Planet.isReserved(address));
         return address;
+    }
+
+    @Nullable
+    public BlockPos planetSite(String planetId) {
+        return planetSites.get(planetId);
+    }
+
+    public void setPlanetSite(String planetId, BlockPos gateBase) {
+        planetSites.put(planetId, gateBase.immutable());
+        setDirty();
     }
 
     @Override
@@ -75,6 +88,9 @@ public class GateNetwork extends SavedData {
             list.add(t);
         }
         tag.put("Gates", list);
+        CompoundTag sites = new CompoundTag();
+        planetSites.forEach((id, pos) -> sites.putLong(id, pos.asLong()));
+        tag.put("PlanetSites", sites);
         return tag;
     }
 
@@ -89,6 +105,10 @@ public class GateNetwork extends SavedData {
                 continue;
             }
             net.gates.put(address, new Entry(address, ResourceKey.create(Registries.DIMENSION, dim), BlockPos.of(t.getLong("Pos"))));
+        }
+        CompoundTag sites = tag.getCompound("PlanetSites");
+        for (String id : sites.getAllKeys()) {
+            net.planetSites.put(id, BlockPos.of(sites.getLong(id)));
         }
         return net;
     }

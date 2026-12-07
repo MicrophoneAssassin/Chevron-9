@@ -15,6 +15,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DHD = ITEMS.registerSimpleBlockItem(ModBlocks.DHD,
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
+    public static final DeferredItem<BlockItem> NAQUADAH_ORE = ITEMS.registerSimpleBlockItem(ModBlocks.NAQUADAH_ORE);
+    public static final DeferredItem<BlockItem> SANDSTONE_NAQUADAH_ORE = ITEMS.registerSimpleBlockItem(ModBlocks.SANDSTONE_NAQUADAH_ORE);
     public static final DeferredItem<Item> RAW_NAQUADAH = ITEMS.registerSimpleItem("raw_naquadah");
     public static final DeferredItem<Item> NAQUADAH_INGOT = ITEMS.registerSimpleItem("naquadah_ingot");
 

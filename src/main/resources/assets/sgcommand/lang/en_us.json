@@ -3,10 +3,11 @@
   "item.sgcommand.raw_naquadah": "Raw Naquadah",
   "item.sgcommand.naquadah_ingot": "Naquadah Ingot",
   "block.sgcommand.naquadah_block": "Block of Naquadah",
+  "block.sgcommand.naquadah_ore": "Naquadah Ore",
+  "block.sgcommand.sandstone_naquadah_ore": "Sandstone Naquadah Ore",
   "block.sgcommand.stargate": "Stargate",
   "block.sgcommand.stargate_frame": "Stargate",
   "block.sgcommand.dhd": "Dial Home Device",
-
   "sgcommand.dhd.title": "Dial Home Device",
   "sgcommand.dhd.dial": "DIAL",
   "sgcommand.dhd.dial.tooltip": "Lock the point of origin and dial the entered address",
@@ -22,21 +23,18 @@
   "sgcommand.dhd.entered": "Address:",
   "sgcommand.dhd.address_book": "Address book",
   "sgcommand.dhd.no_gates": "No other gates found",
-
   "sgcommand.gate.state.idle": "Idle",
   "sgcommand.gate.state.dialing": "Dialing",
   "sgcommand.gate.state.failed": "Chevron 7 will not lock!",
   "sgcommand.gate.state.opening": "Wormhole forming",
   "sgcommand.gate.state.open": "Wormhole open",
   "sgcommand.gate.state.closing": "Shutting down",
-
   "sgcommand.message.no_gate": "No Stargate within 16 blocks of this DHD.",
   "sgcommand.message.no_space": "A Stargate needs a clear 7x7 area.",
   "sgcommand.message.busy": "The Stargate is already active.",
   "sgcommand.message.bad_address": "An address needs 6 different glyphs.",
   "sgcommand.message.not_outgoing": "Wormholes can only be shut down from the dialing side.",
   "sgcommand.message.not_active": "The Stargate is not active.",
-
   "sgcommand.configuration.title": "Stargate Command Config",
   "sgcommand.configuration.section.sgcommand.common.toml": "Stargate Command Config",
   "sgcommand.configuration.section.sgcommand.common.toml.title": "Stargate Command Config",
@@ -45,5 +43,12 @@
   "sgcommand.configuration.irisBlocksMobs": "Iris Blocks Mobs",
   "sgcommand.configuration.skills": "Skills",
   "sgcommand.configuration.skillLevelCap": "Skill Level Cap",
-  "sgcommand.configuration.skillXpMultiplier": "Skill XP Multiplier"
+  "sgcommand.configuration.skillXpMultiplier": "Skill XP Multiplier",
+  "sgcommand.planet.abydos": "Abydos",
+  "sgcommand.world.earth": "Earth",
+  "sgcommand.world.nether": "The Nether",
+  "sgcommand.world.end": "The End",
+  "sgcommand.book.planet": "Off-world destination",
+  "sgcommand.book.gate": "%s · %s, %s",
+  "sgcommand.book.gate_detail": "Gate at height %s"
 }

@@ -6,6 +6,8 @@ import dev.sgcommand.gate.GateNetwork;
 import dev.sgcommand.gate.GateShape;
 import dev.sgcommand.gate.GateState;
 import dev.sgcommand.gate.Glyphs;
+import dev.sgcommand.gate.Planet;
+import dev.sgcommand.gate.PlanetSites;
 import dev.sgcommand.registry.ModBlockEntities;
 import java.util.List;
 import java.util.Set;
@@ -104,6 +106,24 @@ public class StargateBlockEntity extends BlockEntity {
             sync();
         }
         registered = true;
+    }
+
+    /** Gives this gate a specific address (used for planet gates) and registers it. */
+    public void assignAddress(ServerLevel level, List<Integer> fixed) {
+        if (address.equals(fixed) && registered) {
+            GateNetwork.Entry e = GateNetwork.get(level.getServer()).lookup(fixed);
+            if (e != null && e.pos().equals(worldPosition) && e.dimension().equals(level.dimension())) {
+                return;
+            }
+        }
+        GateNetwork net = GateNetwork.get(level.getServer());
+        if (Glyphs.isValidAddress(address) && !address.equals(fixed)) {
+            net.remove(address, level.dimension(), worldPosition);
+        }
+        address = List.copyOf(fixed);
+        net.put(address, level.dimension(), worldPosition);
+        registered = true;
+        sync();
     }
 
     public void onBroken(ServerLevel level) {
@@ -216,7 +236,13 @@ public class StargateBlockEntity extends BlockEntity {
 
     private void lockFinalChevron(ServerLevel level) {
         GateNetwork.Entry target = GateNetwork.get(level.getServer()).lookup(dialing);
-        if (target == null || (target.dimension().equals(level.dimension()) && target.pos().equals(worldPosition))) {
+        if (target == null) {
+            Planet planet = Planet.byAddress(dialing);
+            if (planet != null) {
+                target = PlanetSites.ensureGate(level.getServer(), planet);
+            }
+        }
+        if (target == null ||(target.dimension().equals(level.dimension()) && target.pos().equals(worldPosition))) {
             fail();
             return;
         }

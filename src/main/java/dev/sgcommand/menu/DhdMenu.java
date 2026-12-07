@@ -4,12 +4,16 @@ import dev.sgcommand.blockentity.StargateBlockEntity;
 import dev.sgcommand.gate.GateNetwork;
 import dev.sgcommand.gate.GateState;
 import dev.sgcommand.gate.Glyphs;
+import dev.sgcommand.gate.Planet;
 import dev.sgcommand.registry.ModBlocks;
 import dev.sgcommand.registry.ModMenus;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -26,7 +30,8 @@ import net.minecraft.world.phys.Vec3;
 public class DhdMenu extends AbstractContainerMenu {
     public static final int MAX_BOOK = 12;
 
-    public record BookEntry(List<Integer> address, String dimension, BlockPos pos) {}
+    /** One address-book line: the address, a short label for the button, and a detail line for the tooltip. */
+    public record BookEntry(List<Integer> address, Component label, Component detail) {}
 
     public final BlockPos dhdPos;
     public final List<Integer> localAddress;
@@ -70,7 +75,8 @@ public class DhdMenu extends AbstractContainerMenu {
         super(ModMenus.DHD.get(), id);
         this.dhdPos = buf.readBlockPos();
         this.localAddress = Glyphs.fromArray(buf.readVarIntArray());
-        this.book = buf.readList(b -> new BookEntry(Glyphs.fromArray(b.readVarIntArray()), b.readUtf(), b.readBlockPos()));
+        this.book = buf.readList(b -> new BookEntry(Glyphs.fromArray(b.readVarIntArray()),
+                ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf)));
         this.data = new SimpleContainerData(4);
         addDataSlots(data);
     }
@@ -80,21 +86,43 @@ public class DhdMenu extends AbstractContainerMenu {
         buf.writeVarIntArray(Glyphs.toArray(localAddress));
         buf.writeCollection(book, (b, e) -> {
             b.writeVarIntArray(Glyphs.toArray(e.address()));
-            b.writeUtf(e.dimension());
-            b.writeBlockPos(e.pos());
+            ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, e.label());
+            ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, e.detail());
         });
     }
 
-    /** Every other known gate, nearest first, same dimension before others. */
+    /**
+     * Every other gate this DHD could dial: gates in this world first (nearest first), then
+     * planets (built or not yet built), then gates in other worlds.
+     */
     public static List<BookEntry> buildAddressBook(ServerLevel level, StargateBlockEntity gate) {
         BlockPos here = gate.getBlockPos();
-        return GateNetwork.get(level.getServer()).entries().stream()
-                .filter(e -> !e.address().equals(gate.getAddress()))
-                .sorted(Comparator.<GateNetwork.Entry>comparingInt(e -> e.dimension().equals(level.dimension()) ? 0 : 1)
-                        .thenComparingDouble(e -> e.pos().distSqr(here)))
-                .limit(MAX_BOOK)
-                .map(e -> new BookEntry(e.address(), e.dimension().location().toString(), e.pos()))
+        List<Integer> own = gate.getAddress();
+        GateNetwork net = GateNetwork.get(level.getServer());
+        List<BookEntry> out = new ArrayList<>();
+
+        List<GateNetwork.Entry> sameWorld = net.entries().stream()
+                .filter(e -> !e.address().equals(own) && e.dimension().equals(level.dimension()) && !Planet.isReserved(e.address()))
+                .sorted(Comparator.comparingDouble(e -> e.pos().distSqr(here)))
                 .toList();
+        for (GateNetwork.Entry e : sameWorld) {
+            out.add(gateEntry(e));
+        }
+        for (Planet planet : Planet.ALL) {
+            if (!planet.address().equals(own)) {
+                out.add(new BookEntry(planet.address(), planet.displayName(), Component.translatable("sgcommand.book.planet")));
+            }
+        }
+        net.entries().stream()
+                .filter(e -> !e.address().equals(own) && !e.dimension().equals(level.dimension()) && !Planet.isReserved(e.address()))
+                .forEach(e -> out.add(gateEntry(e)));
+        return out.size() > MAX_BOOK ? out.subList(0, MAX_BOOK) : out;
+    }
+
+    private static BookEntry gateEntry(GateNetwork.Entry e) {
+        return new BookEntry(e.address(),
+                Component.translatable("sgcommand.book.gate", Planet.worldName(e.dimension()), e.pos().getX(), e.pos().getZ()),
+                Component.translatable("sgcommand.book.gate_detail", e.pos().getY()));
     }
 
     public GateState getGateState() {

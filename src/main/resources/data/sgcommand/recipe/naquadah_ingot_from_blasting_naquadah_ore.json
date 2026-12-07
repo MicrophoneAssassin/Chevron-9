@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "group": "naquadah_ingot",
+  "ingredient": { "item": "sgcommand:naquadah_ore" },
+  "result": { "id": "sgcommand:naquadah_ingot" },
+  "experience": 1.0,
+  "cookingtime": 100
+}

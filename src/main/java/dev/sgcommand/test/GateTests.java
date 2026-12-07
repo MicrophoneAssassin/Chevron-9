@@ -7,6 +7,11 @@ import dev.sgcommand.gate.GateNetwork;
 import dev.sgcommand.gate.GateShape;
 import dev.sgcommand.gate.GateState;
 import dev.sgcommand.gate.Glyphs;
+import dev.sgcommand.gate.Planet;
+import dev.sgcommand.gate.PlanetSites;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.phys.AABB;
 import dev.sgcommand.registry.ModBlocks;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
@@ -87,6 +92,47 @@ public final class GateTests {
                     helper.assertTrue(a.getState() == GateState.IDLE, "gate A should return to IDLE, is " + a.getState());
                     helper.assertTrue(b.getState() == GateState.IDLE, "gate B should return to IDLE, is " + b.getState());
                 })
+                .thenSucceed();
+    }
+
+    /**
+     * Optional: the vanilla GameTest server builds its world without datapack dimensions, so Abydos
+     * doesn't exist there and this fails. It runs properly via {@code /test run} in a normal dev world.
+     */
+    @GameTest(template = AREA, timeoutTicks = 600, required = false)
+    public static void dialAbydosBuildsPyramidAndTravels(GameTestHelper helper) {
+        floor(helper);
+        StargateBlockEntity a = placeGate(helper, GATE_A);
+        helper.assertTrue(a.startDialing(Planet.ABYDOS.address()) == null, "dialing Abydos should start");
+        MinecraftServer server = helper.getLevel().getServer();
+        AtomicReference<Pig> pig = new AtomicReference<>();
+
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(a.getState() == GateState.OPEN, "gate should open to Abydos, is " + a.getState()))
+                .thenExecute(() -> {
+                    ServerLevel abydos = server.getLevel(Planet.ABYDOS.dimension());
+                    helper.assertTrue(abydos != null, "Abydos dimension should exist");
+                    BlockPos site = GateNetwork.get(server).planetSite(Planet.ABYDOS.id());
+                    helper.assertTrue(site != null, "Abydos site should be recorded");
+                    helper.assertTrue(abydos.getBlockEntity(site) instanceof StargateBlockEntity g && g.getState() == GateState.OPEN,
+                            "Abydos gate should be open (incoming)");
+                    BlockPos apex = new BlockPos(0, site.getY() - 1 + PlanetSites.PYRAMID_LAYERS, 0);
+                    helper.assertTrue(abydos.getBlockState(apex).is(Blocks.GOLD_BLOCK), "pyramid capstone should be gold at " + apex.toShortString());
+                    helper.assertTrue(abydos.getBlockState(new BlockPos(5, site.getY(), -1)).is(ModBlocks.DHD.get()), "pyramid should have a DHD");
+                    pig.set(helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(4.5, 2.0, 3.5)));
+                })
+                .thenWaitUntil(() -> {
+                    ServerLevel abydos = server.getLevel(Planet.ABYDOS.dimension());
+                    BlockPos site = GateNetwork.get(server).planetSite(Planet.ABYDOS.id());
+                    Vec3 arrival = GateShape.arrivalPoint(site, Direction.SOUTH);
+                    List<Pig> pigs = abydos.getEntitiesOfClass(Pig.class, new AABB(arrival, arrival).inflate(2));
+                    helper.assertTrue(!pigs.isEmpty(), "pig should arrive on Abydos");
+                })
+                .thenExecute(() -> {
+                    SGCommand.LOGGER.info("[GateTests] pig reached Abydos; site at {}", GateNetwork.get(server).planetSite(Planet.ABYDOS.id()));
+                    a.closeFromDhd(helper.getLevel());
+                })
+                .thenWaitUntil(() -> helper.assertTrue(a.getState() == GateState.IDLE, "gate should close"))
                 .thenSucceed();
     }
 

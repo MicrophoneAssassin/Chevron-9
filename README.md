@@ -42,7 +42,7 @@ src/main/resources/
 - [x] **M1** Stargate + DHD, dialing, wormhole travel. Server logic covered by GameTests; playtested on 2026-12-06
 - [x] **M2** Abydos dimension: dry desert planet, naquadah ore, pyramid gate site built on first dial
 - [x] **M3** SGC base: its own dimension, base built in code, spawn/respawn there, iris, infirmary, surface elevator
-- [~] **M4** Skill system: 5 skills that level by use, 3 perks each, skill screen (K). Code done; needs a playtest
+- [x] **M4** Skill system: 5 skills that level by use, 3 perks each, skill screen (K)
 - [ ] **M5** Tier 1–2 gear
 - [ ] **M6** More worlds + research
 - [ ] **M7** Polish

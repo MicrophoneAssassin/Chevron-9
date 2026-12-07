@@ -162,6 +162,6 @@ The game is playable end to end at M5. M1 is where most of the technical risk si
    dimension that gates dial into, not a structure inside an overworld mountain.
 3. ~~**Skill style**~~ **Decided (2026-12-06): level by use.** Each skill levels from doing it,
    and its levels give perk points for that skill's own perks.
-4. **Combat feel**: hitscan vanilla-style guns (recommended, simpler), or projectile guns
-   with bullet drop?
+4. ~~**Combat feel**~~ **Decided (2026-12-06): hitscan.** Guns and energy weapons hit instantly
+   along the aim line, with tracer particles. Ammo and reloads still apply.
 5. **Single-player first or multiplayer first**: this affects how much sync and party work goes into v1.

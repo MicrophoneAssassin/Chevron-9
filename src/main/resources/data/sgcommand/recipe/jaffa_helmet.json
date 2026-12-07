@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "NGN",
+    "N N"
+  ],
+  "key": {
+    "N": {
+      "item": "sgcommand:naquadah_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "sgcommand:jaffa_helmet",
+    "count": 1
+  }
+}

@@ -148,6 +148,19 @@ public class StargateBlockEntity extends BlockEntity {
         }
     }
 
+    /** The gate at the other end of an open wormhole, if it is loaded. */
+    @Nullable
+    public StargateBlockEntity getRemoteGate(ServerLevel level) {
+        if (remoteDim == null || remotePos == null || !state.hasHorizon()) {
+            return null;
+        }
+        ServerLevel other = level.getServer().getLevel(remoteDim);
+        if (other == null || !other.isLoaded(remotePos)) {
+            return null;
+        }
+        return other.getBlockEntity(remotePos) instanceof StargateBlockEntity g ? g : null;
+    }
+
     // ---------------------------------------------------------------- iris
 
     /** Fits an iris (open). Returns false if the gate already has one. */

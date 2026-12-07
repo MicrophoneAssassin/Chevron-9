@@ -2,6 +2,8 @@ package dev.sgcommand;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.sgcommand.client.DhdScreen;
+import dev.sgcommand.client.JaffaRenderer;
+import dev.sgcommand.registry.ModEntities;
 import dev.sgcommand.client.SkillScreen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -56,5 +58,6 @@ public class SGCommandClient {
 
     private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.STARGATE.get(), StargateRenderer::new);
+        event.registerEntityRenderer(ModEntities.JAFFA.get(), JaffaRenderer::new);
     }
 }

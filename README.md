@@ -43,7 +43,7 @@ src/main/resources/
 - [x] **M2** Abydos dimension: dry desert planet, naquadah ore, pyramid gate site built on first dial
 - [x] **M3** SGC base: its own dimension, base built in code, spawn/respawn there, iris, infirmary, surface elevator
 - [x] **M4** Skill system: 5 skills that level by use, 3 perks each, skill screen (K)
-- [ ] **M5** Tier 1–2 gear
+- [x] **M5** Tier 1–2 gear: hitscan guns, staff weapon, zat, SGC and Jaffa armor, GDO, C4, hostile Jaffa on Abydos
 - [ ] **M6** More worlds + research
 - [ ] **M7** Polish
 
@@ -83,3 +83,22 @@ Press **K** to open the skill screen. Each skill levels up from doing it (cap 50
 | Xenoarchaeology | naquadah ore, loot chests, first visits to planets, gate trips | Prospector (extra naquadah), Scholar (+XP in every skill), Relic Hunter (+luck) |
 
 Skills and perks survive death. Operator commands for testing: `/sgc skills xp <skill> <amount>` and `/sgc skills reset`.
+
+## Gear (M5)
+
+Weapons are hitscan: a shot hits instantly where you aim, and a line of particles shows its path. All of them count as ranged for Marksmanship.
+
+| Item | How it works |
+|---|---|
+| **M9 Pistol** | Use to fire (semi-auto). Uses **9mm Rounds**; reloads itself when empty, or sneak + use to top up. |
+| **P90** | Hold use for automatic fire. Uses **5.7mm Rounds**. |
+| **Staff Weapon** | Heavy melee weapon. Use to fire a burning blast. Charge refills over time. A full set of Jaffa armor adds 20% blast damage. |
+| **Zat'nik'tel** | One shot stuns (can barely move), a second shot while stunned kills. Charge refills over time. |
+| **GDO** | Stand near a gate you dialed out from and use it: it opens the iris at the other end. |
+| **C4 + Detonator** | Place C4 on any surface. Use the detonator on charges to link them (up to 8), use it in the air to set them all off (range 128). Sneak + use clears the links. C4 also goes off if another explosion hits it. |
+| **SGC armor** | Tier 1: helmet, tactical vest, BDU trousers, combat boots (between chainmail and iron). |
+| **Jaffa armor** | Tier 2: heavier than iron, with a little toughness. The rare **Serpent Guard Helmet** is the same tier. |
+
+Goa'uld weapons (staff, zat) need **Marksmanship 5** (creative mode ignores this).
+
+**Jaffa** patrol Abydos day and night in small groups. They shoot staff blasts from range and bash you up close. They drop raw naquadah, and rarely a zat or a piece of their gear.

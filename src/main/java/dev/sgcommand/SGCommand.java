@@ -1,12 +1,16 @@
 package dev.sgcommand;
 
 import com.mojang.logging.LogUtils;
+import dev.sgcommand.combat.ModArmorMaterials;
+import dev.sgcommand.combat.ModDataComponents;
+import dev.sgcommand.combat.ModEffects;
 import dev.sgcommand.event.SgcCommand;
 import dev.sgcommand.event.SgcSpawn;
 import dev.sgcommand.network.ModNetwork;
 import dev.sgcommand.registry.ModBlockEntities;
 import dev.sgcommand.registry.ModBlocks;
 import dev.sgcommand.registry.ModCreativeTabs;
+import dev.sgcommand.registry.ModEntities;
 import dev.sgcommand.registry.ModItems;
 import dev.sgcommand.registry.ModMenus;
 import dev.sgcommand.skill.ModAttachments;
@@ -27,6 +31,10 @@ public class SGCommand {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public SGCommand(IEventBus modEventBus, ModContainer modContainer) {
+        ModDataComponents.COMPONENTS.register(modEventBus);
+        ModArmorMaterials.MATERIALS.register(modEventBus);
+        ModEffects.EFFECTS.register(modEventBus);
+        ModEntities.ENTITIES.register(modEventBus);
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
@@ -36,6 +44,8 @@ public class SGCommand {
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(ModNetwork::register);
+        modEventBus.addListener(ModEntities::registerAttributes);
+        modEventBus.addListener(ModEntities::registerSpawnPlacements);
         modContainer.registerConfig(ModConfig.Type.COMMON, SGConfig.SPEC);
 
         NeoForge.EVENT_BUS.addListener(SgcSpawn::onLogin);

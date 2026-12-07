@@ -49,7 +49,7 @@ src/main/resources/
 4. **Stand clear when the wormhole forms.** The kawoosh vaporises anything in front of the gate.
 5. Walk through. The bottom ring block is one block high, so jump onto it. Travel is one-way, from the dialing gate to the receiving gate.
 6. The wormhole closes after the configured time, or when you press **Shut Down** on the dialing side.
-- [~] **M2** Abydos dimension: dry desert planet, naquadah ore, pyramid gate site built on first dial. Code done; needs a playtest
+- [x] **M2** Abydos dimension: dry desert planet, naquadah ore, pyramid gate site built on first dial
 - [ ] **M3** SGC base
 - [ ] **M4** Skill system
 - [ ] **M5** Tier 1–2 gear

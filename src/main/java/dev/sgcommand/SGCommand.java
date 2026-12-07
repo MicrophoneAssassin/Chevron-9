@@ -9,6 +9,8 @@ import dev.sgcommand.registry.ModBlocks;
 import dev.sgcommand.registry.ModCreativeTabs;
 import dev.sgcommand.registry.ModItems;
 import dev.sgcommand.registry.ModMenus;
+import dev.sgcommand.skill.ModAttachments;
+import dev.sgcommand.skill.SkillEvents;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -30,6 +32,7 @@ public class SGCommand {
         ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);
+        ModAttachments.ATTACHMENTS.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(ModNetwork::register);
@@ -38,6 +41,7 @@ public class SGCommand {
         NeoForge.EVENT_BUS.addListener(SgcSpawn::onLogin);
         NeoForge.EVENT_BUS.addListener(SgcSpawn::onRespawnPosition);
         NeoForge.EVENT_BUS.addListener(SgcCommand::register);
+        SkillEvents.register(NeoForge.EVENT_BUS);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

@@ -9,6 +9,7 @@ import dev.sgcommand.gate.Glyphs;
 import dev.sgcommand.gate.Planet;
 import dev.sgcommand.gate.PlanetSites;
 import dev.sgcommand.registry.ModBlockEntities;
+import dev.sgcommand.skill.SkillEvents;
 import java.util.List;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -24,6 +25,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -58,6 +60,7 @@ public class StargateBlockEntity extends BlockEntity {
     private GateState state = GateState.IDLE;
     private long stateStart;
     private int chevrons;
+    private int chevronTicks = CHEVRON_TICKS;
     private boolean outgoing;
     private List<Integer> dialing = List.of();
     @Nullable private ResourceKey<Level> remoteDim;
@@ -180,6 +183,12 @@ public class StargateBlockEntity extends BlockEntity {
     /** Starts dialing. Returns an error message, or null on success. */
     @Nullable
     public Component startDialing(List<Integer> target) {
+        return startDialing(target, CHEVRON_TICKS);
+    }
+
+    /** Starts dialing with a custom time per chevron (the Quick Dial perk shortens it). */
+    @Nullable
+    public Component startDialing(List<Integer> target, int ticksPerChevron) {
         if (state != GateState.IDLE) {
             return Component.translatable("sgcommand.message.busy");
         }
@@ -187,6 +196,7 @@ public class StargateBlockEntity extends BlockEntity {
             return Component.translatable("sgcommand.message.bad_address");
         }
         dialing = List.copyOf(target);
+        chevronTicks = Math.max(1, ticksPerChevron);
         outgoing = true;
         chevrons = 0;
         setState(GateState.DIALING);
@@ -225,7 +235,7 @@ public class StargateBlockEntity extends BlockEntity {
         switch (state) {
             case IDLE -> { }
             case DIALING -> {
-                if (elapsed >= (long) CHEVRON_TICKS * (chevrons + 1)) {
+                if (elapsed >= (long) chevronTicks * (chevrons + 1)) {
                     if (chevrons < Glyphs.ADDRESS_LENGTH) {
                         chevrons++;
                         playSound(SoundEvents.IRON_DOOR_CLOSE, 1.0f, 0.5f);
@@ -400,6 +410,9 @@ public class StargateBlockEntity extends BlockEntity {
         Vec3 arrive = GateShape.arrivalPoint(remotePos, destFacing);
         for (Entity e : travellers) {
             e.teleportTo(targetLevel, arrive.x, arrive.y, arrive.z, Set.of(), destFacing.toYRot(), e.getXRot());
+            if (e instanceof ServerPlayer player) {
+                SkillEvents.onGateTravel(player, targetLevel.dimension());
+            }
         }
         playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.6f);
         dest.playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.6f);
@@ -480,6 +493,7 @@ public class StargateBlockEntity extends BlockEntity {
         tag.putString("State", state.name());
         tag.putLong("StateStart", stateStart);
         tag.putInt("Chevrons", chevrons);
+        tag.putInt("ChevronTicks", chevronTicks);
         tag.putBoolean("Outgoing", outgoing);
         tag.putIntArray("Dialing", Glyphs.toArray(dialing));
         tag.putLong("OpenUntil", openUntil);
@@ -503,6 +517,7 @@ public class StargateBlockEntity extends BlockEntity {
         }
         stateStart = tag.getLong("StateStart");
         chevrons = tag.getInt("Chevrons");
+        chevronTicks = tag.contains("ChevronTicks") ? Math.max(1, tag.getInt("ChevronTicks")) : CHEVRON_TICKS;
         outgoing = tag.getBoolean("Outgoing");
         dialing = Glyphs.fromArray(tag.getIntArray("Dialing"));
         openUntil = tag.getLong("OpenUntil");

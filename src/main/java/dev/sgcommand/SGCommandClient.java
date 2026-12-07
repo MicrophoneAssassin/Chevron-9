@@ -1,6 +1,14 @@
 package dev.sgcommand;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import dev.sgcommand.client.DhdScreen;
+import dev.sgcommand.client.SkillScreen;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import org.lwjgl.glfw.GLFW;
 import dev.sgcommand.client.StargateRenderer;
 import dev.sgcommand.registry.ModBlockEntities;
 import dev.sgcommand.registry.ModMenus;
@@ -21,6 +29,25 @@ public class SGCommandClient {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modEventBus.addListener(SGCommandClient::registerScreens);
         modEventBus.addListener(SGCommandClient::registerRenderers);
+        modEventBus.addListener(SGCommandClient::registerKeys);
+        NeoForge.EVENT_BUS.addListener(SGCommandClient::onClientTick);
+    }
+
+    /** Opens the skill screen. */
+    public static final KeyMapping SKILLS_KEY = new KeyMapping("key.sgcommand.skills", InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_K, "key.categories.sgcommand");
+
+    private static void registerKeys(RegisterKeyMappingsEvent event) {
+        event.register(SKILLS_KEY);
+    }
+
+    private static void onClientTick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        while (SKILLS_KEY.consumeClick()) {
+            if (mc.screen == null && mc.player != null) {
+                mc.setScreen(new SkillScreen());
+            }
+        }
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {

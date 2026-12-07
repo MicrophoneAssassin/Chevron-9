@@ -3,6 +3,11 @@ package dev.sgcommand.network;
 import dev.sgcommand.block.DhdBlock;
 import dev.sgcommand.blockentity.StargateBlockEntity;
 import dev.sgcommand.registry.ModBlocks;
+import dev.sgcommand.skill.ModAttachments;
+import dev.sgcommand.skill.Perk;
+import dev.sgcommand.skill.SkillEvents;
+import dev.sgcommand.skill.SkillManager;
+import dev.sgcommand.skill.SkillMath;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,9 +22,11 @@ public final class ModNetwork {
     private ModNetwork() {}
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1");
+        PayloadRegistrar registrar = event.registrar("2");
         registrar.playToServer(DialPayload.TYPE, DialPayload.STREAM_CODEC, ModNetwork::handleDial);
         registrar.playToServer(CloseGatePayload.TYPE, CloseGatePayload.STREAM_CODEC, ModNetwork::handleClose);
+        registrar.playToServer(BuyPerkPayload.TYPE, BuyPerkPayload.STREAM_CODEC, ModNetwork::handleBuyPerk);
+        registrar.playToClient(SkillsSyncPayload.TYPE, SkillsSyncPayload.STREAM_CODEC, ModNetwork::handleSkillsSync);
     }
 
     private static void handleDial(DialPayload payload, IPayloadContext ctx) {
@@ -28,11 +35,13 @@ public final class ModNetwork {
             return;
         }
         ServerPlayer player = (ServerPlayer) ctx.player();
-        Component error = gate.startDialing(payload.address());
+        Component error = gate.startDialing(payload.address(),
+                SkillEvents.chevronTicksFor(player, StargateBlockEntity.CHEVRON_TICKS));
         if (error != null) {
             player.displayClientMessage(error, true);
         } else {
             player.level().playSound(null, payload.dhdPos(), SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 1.0f, 0.6f);
+            SkillEvents.onDial(player);
         }
     }
 
@@ -46,6 +55,23 @@ public final class ModNetwork {
         if (error != null) {
             player.displayClientMessage(error, true);
         }
+    }
+
+    private static void handleBuyPerk(BuyPerkPayload payload, IPayloadContext ctx) {
+        Perk perk = Perk.byId(payload.perkId());
+        if (perk == null || !(ctx.player() instanceof ServerPlayer player)) {
+            return;
+        }
+        Component error = SkillManager.buyPerk(player, perk);
+        if (error != null) {
+            player.displayClientMessage(error, true);
+        }
+    }
+
+    /** Runs on the client: store the synced skills on the local player. */
+    private static void handleSkillsSync(SkillsSyncPayload payload, IPayloadContext ctx) {
+        SkillMath.clientLevelCap = payload.levelCap();
+        ctx.player().setData(ModAttachments.SKILLS, payload.skills());
     }
 
     /** Validates that the player is really standing at a real DHD, then finds its gate. */

@@ -42,7 +42,7 @@ src/main/resources/
 - [x] **M1** Stargate + DHD, dialing, wormhole travel. Server logic covered by GameTests; playtested on 2026-12-06
 - [x] **M2** Abydos dimension: dry desert planet, naquadah ore, pyramid gate site built on first dial
 - [x] **M3** SGC base: its own dimension, base built in code, spawn/respawn there, iris, infirmary, surface elevator
-- [ ] **M4** Skill system
+- [~] **M4** Skill system: 5 skills that level by use, 3 perks each, skill screen (K). Code done; needs a playtest
 - [ ] **M5** Tier 1–2 gear
 - [ ] **M6** More worlds + research
 - [ ] **M7** Polish
@@ -69,3 +69,17 @@ Template build files come from the NeoForge MDK (see `TEMPLATE_LICENSE.txt`).
 - **Quarters:** sleeping in (or right-clicking) a bunk sets your respawn point in the SGC.
 - **Operator commands:** `/sgc rebuild` tears the base down and builds it again from the current code (anything placed inside is cleared). `/sgc tp` takes you to the SGC spawn point.
 - **Cheyenne Mountain Elevator:** the panel at the end of the corridor takes you up to Earth (back to where you came down, or the world spawn). A craftable one on Earth takes you down to the SGC.
+
+## Skills (M4)
+
+Press **K** to open the skill screen. Each skill levels up from doing it (cap 50, configurable). Every 6 levels gives a perk point for that skill. Each perk has 3 ranks, needing skill level 6, 18 and 30.
+
+| Skill | Levels up from | Perks |
+|---|---|---|
+| Marksmanship | ranged hits and kills | Steady Aim (+ranged damage), Headhunter (+damage on head hits), Recovery (arrows back) |
+| Close Combat | melee hits and kills, shield blocks | Brawler (+melee damage), Iron Stance (+knockback resistance), Second Wind (heal on melee kill) |
+| Survival | environmental damage taken, healing, eating | Thick Skin (-environmental damage), Hardy (+max health), Forager (+hunger from food) |
+| Engineering | dialing, crafting, smelting | Quick Dial (faster chevrons), Efficient Smelting (bonus items), Field Repair (held item repairs itself) |
+| Xenoarchaeology | naquadah ore, loot chests, first visits to planets, gate trips | Prospector (extra naquadah), Scholar (+XP in every skill), Relic Hunter (+luck) |
+
+Skills and perks survive death. Operator commands for testing: `/sgc skills xp <skill> <amount>` and `/sgc skills reset`.

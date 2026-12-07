@@ -45,7 +45,7 @@ public final class ModItems {
 
     /** M9 Beretta: semi-automatic, accurate. */
     public static final DeferredItem<GunItem> PISTOL = ITEMS.registerItem("pistol", p -> new GunItem(p,
-            new GunItem.Stats(5.0f, 48.0, 0.6f, 6, 15, 30, false, 1.6f, () -> PISTOL_ROUNDS.get())));
+            new GunItem.Stats(6.0f, 48.0, 0.6f, 6, 15, 30, false, 1.6f, () -> PISTOL_ROUNDS.get())));
     /** P90: fully automatic, big magazine, weaker per round. */
     public static final DeferredItem<GunItem> SMG = ITEMS.registerItem("smg", p -> new GunItem(p,
             new GunItem.Stats(3.0f, 40.0, 2.5f, 2, 50, 50, true, 1.9f, () -> SMG_ROUNDS.get())));

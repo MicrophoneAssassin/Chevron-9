@@ -53,7 +53,10 @@ public class StaffWeaponItem extends SwordItem {
         Hitscan.Shot shot = Hitscan.trace(shooter, shooter.getEyePosition(), direction, RANGE);
         if (shot.entity() != null) {
             if (Hitscan.damage(shot.entity(), ModDamageTypes.source(level, ModDamageTypes.STAFF_BLAST, shooter), damage, shot.end())) {
-                shot.entity().igniteForSeconds(3);
+                if (shooter instanceof Player) {
+                    // Only player-fired blasts set things alight; Jaffa mobs would make fights unfair.
+                    shot.entity().igniteForSeconds(3);
+                }
             }
         }
         Hitscan.tracer(level, shot, ParticleTypes.FLAME, 0.7, ParticleTypes.LAVA);

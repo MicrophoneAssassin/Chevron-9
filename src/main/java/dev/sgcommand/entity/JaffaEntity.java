@@ -38,10 +38,10 @@ import net.minecraft.world.phys.Vec3;
  */
 public class JaffaEntity extends Monster implements RangedAttackMob {
     /** Staff blasts from mobs hit a little softer than a player's. */
-    private static final float MOB_BLAST_SCALE = 0.6f;
+    private static final float MOB_BLAST_SCALE = 0.45f;
     private static final double MELEE_RANGE = 2.5;
 
-    private final RangedAttackGoal rangedGoal = new RangedAttackGoal(this, 1.0, 30, 50, 20.0f);
+    private final RangedAttackGoal rangedGoal = new RangedAttackGoal(this, 1.0, 45, 75, 18.0f);
     private final MeleeAttackGoal meleeGoal = new MeleeAttackGoal(this, 1.15, false);
     /** Which attack goal is installed; null until the first check. */
     @Nullable
@@ -54,11 +54,10 @@ public class JaffaEntity extends Monster implements RangedAttackMob {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 30.0)
+                .add(Attributes.MAX_HEALTH, 24.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.27)
-                .add(Attributes.ATTACK_DAMAGE, 5.0)
-                .add(Attributes.ARMOR, 4.0)
-                .add(Attributes.FOLLOW_RANGE, 32.0);
+                .add(Attributes.ATTACK_DAMAGE, 4.0)
+                                .add(Attributes.FOLLOW_RANGE, 32.0);
     }
 
     @Override
@@ -101,7 +100,7 @@ public class JaffaEntity extends Monster implements RangedAttackMob {
     public void performRangedAttack(LivingEntity target, float power) {
         if (level() instanceof ServerLevel server) {
             Vec3 aim = target.getEyePosition().subtract(0, 0.4, 0).subtract(getEyePosition());
-            float inaccuracy = 14 - server.getDifficulty().getId() * 4;
+            float inaccuracy = 20 - server.getDifficulty().getId() * 4;
             aim = aim.normalize().add(getRandom().triangle(0, inaccuracy * 0.01), getRandom().triangle(0, inaccuracy * 0.01),
                     getRandom().triangle(0, inaccuracy * 0.01));
             StaffWeaponItem.blast(server, this, aim, MOB_BLAST_SCALE);
@@ -124,8 +123,7 @@ public class JaffaEntity extends Monster implements RangedAttackMob {
         setItemSlot(EquipmentSlot.HEAD, new ItemStack(random.nextFloat() < 0.1f
                 ? ModItems.SERPENT_GUARD_HELMET.get() : ModItems.JAFFA_HELMET.get()));
         setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.JAFFA_CHESTPLATE.get()));
-        setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.JAFFA_LEGGINGS.get()));
-        setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.JAFFA_BOOTS.get()));
+        // Helmet and chestplate only: a full set made them take ~20 pistol shots each.
         // Gear rarely drops; the loot table gives naquadah instead.
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             setDropChance(slot, 0.04f);

@@ -119,8 +119,8 @@
       {
         "type": "sgcommand:jaffa",
         "maxCount": 3,
-        "minCount": 2,
-        "weight": 60
+        "minCount": 1,
+        "weight": 40
       },
       {
         "type": "minecraft:spider",

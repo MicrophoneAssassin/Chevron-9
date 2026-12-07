@@ -128,9 +128,9 @@
     "monster": [
       {
         "type": "sgcommand:jaffa",
-        "weight": 100,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 3
       },
       {
         "type": "minecraft:zombie",

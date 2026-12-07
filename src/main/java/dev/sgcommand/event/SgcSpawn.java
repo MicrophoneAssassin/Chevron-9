@@ -77,6 +77,8 @@ public final class SgcSpawn {
                 new ItemStack(ModItems.PISTOL_ROUNDS.get(), 48),
                 new ItemStack(ModItems.SGC_VEST.get()),
                 new ItemStack(ModItems.SGC_HELMET.get()),
+                new ItemStack(ModItems.SGC_TROUSERS.get()),
+                new ItemStack(ModItems.SGC_BOOTS.get()),
                 new ItemStack(Items.BREAD, 8)}) {
             if (!player.getInventory().add(stack)) {
                 player.drop(stack, false);

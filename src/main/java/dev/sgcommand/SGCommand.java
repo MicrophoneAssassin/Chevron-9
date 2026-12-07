@@ -1,6 +1,7 @@
 package dev.sgcommand;
 
 import com.mojang.logging.LogUtils;
+import dev.sgcommand.event.SgcCommand;
 import dev.sgcommand.event.SgcSpawn;
 import dev.sgcommand.network.ModNetwork;
 import dev.sgcommand.registry.ModBlockEntities;
@@ -36,6 +37,7 @@ public class SGCommand {
 
         NeoForge.EVENT_BUS.addListener(SgcSpawn::onLogin);
         NeoForge.EVENT_BUS.addListener(SgcSpawn::onRespawnPosition);
+        NeoForge.EVENT_BUS.addListener(SgcCommand::register);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

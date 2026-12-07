@@ -75,5 +75,6 @@
   "sgcommand.sign.gate_room": "Gate Room",
   "sgcommand.configuration.sgc": "Stargate Command",
   "sgcommand.configuration.spawnNewPlayersAtSgc": "New Players Start at the SGC",
-  "sgcommand.configuration.respawnAtSgc": "Respawn at the SGC Without a Bed"
+  "sgcommand.configuration.respawnAtSgc": "Respawn at the SGC Without a Bed",
+  "sgcommand.command.rebuilt": "Rebuilt Stargate Command from the current layout. Anything placed inside it was cleared."
 }

@@ -159,6 +159,13 @@ public class StargateBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** Takes the iris out without dropping it (used when the SGC is rebuilt, which fits a new one). */
+    public void removeIrisSilently() {
+        hasIris = false;
+        irisClosed = false;
+        sync();
+    }
+
     /** Opens or closes the iris. Returns the new state (true = closed). */
     public boolean toggleIris() {
         irisClosed = !irisClosed;

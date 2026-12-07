@@ -1,5 +1,6 @@
 package dev.sgcommand.gate;
 
+import dev.sgcommand.blockentity.StargateBlockEntity;
 import dev.sgcommand.registry.ModBlocks;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -7,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -17,6 +19,7 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -66,6 +69,47 @@ public final class SgcBase {
             return null;
         }
         return server.getLevel(Planet.SGC.dimension());
+    }
+
+    /** Everything the base can occupy, with a margin. {@link #rebuild} turns this back into rock first. */
+    private static final int MIN_X = -12, MAX_X = 50, MIN_Y = FLOOR - 2, MAX_Y = FLOOR + 16, MIN_Z = -13, MAX_Z = 18;
+
+    /**
+     * Tears the base down to solid rock and builds it again from the current code, so layout
+     * changes show up in an existing world. Anything placed inside the base is lost (container
+     * contents drop as items). Players inside are moved to the spawn point afterwards.
+     */
+    public static void rebuild(ServerLevel level) {
+        for (int cx = MIN_X >> 4; cx <= MAX_X >> 4; cx++) {
+            for (int cz = MIN_Z >> 4; cz <= MAX_Z >> 4; cz++) {
+                level.getChunk(cx, cz);
+            }
+        }
+        if (level.getBlockEntity(GATE) instanceof StargateBlockEntity old) {
+            old.removeIrisSilently();
+        }
+        BlockState stone = Blocks.STONE.defaultBlockState();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = MIN_X; x <= MAX_X; x++) {
+            for (int z = MIN_Z; z <= MAX_Z; z++) {
+                for (int y = MIN_Y; y <= MAX_Y; y++) {
+                    p.set(x, y, z);
+                    if (!level.getBlockState(p).is(Blocks.STONE)) {
+                        level.setBlock(p, stone, FLAGS);
+                    }
+                }
+            }
+        }
+        build(level);
+        if (level.getBlockEntity(GATE) instanceof StargateBlockEntity gate) {
+            gate.assignAddress(level, Planet.SGC.address());
+            gate.installIris();
+        }
+        GateNetwork.get(level.getServer()).setPlanetSite(Planet.SGC.id(), GATE);
+        AABB area = new AABB(MIN_X, MIN_Y, MIN_Z, MAX_X + 1, MAX_Y + 1, MAX_Z + 1);
+        for (ServerPlayer player : level.getPlayers(pl -> pl.getBoundingBox().intersects(area))) {
+            player.teleportTo(level, SPAWN.x, SPAWN.y, SPAWN.z, SPAWN_YAW, 0.0f);
+        }
     }
 
     static BlockPos build(ServerLevel level) {

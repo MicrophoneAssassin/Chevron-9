@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "sgcommand:block/stargate" },
+    "facing=south": { "model": "sgcommand:block/stargate" },
+    "facing=east": { "model": "sgcommand:block/stargate" },
+    "facing=west": { "model": "sgcommand:block/stargate" }
+  }
+}

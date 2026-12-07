@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": { "item": "sgcommand:raw_naquadah" },
+  "result": { "id": "sgcommand:naquadah_ingot" },
+  "experience": 1.0,
+  "cookingtime": 200
+}

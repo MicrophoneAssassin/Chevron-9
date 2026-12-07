@@ -1,0 +1,126 @@
+package dev.sgcommand.test;
+
+import dev.sgcommand.SGCommand;
+import dev.sgcommand.block.StargateBlock;
+import dev.sgcommand.blockentity.StargateBlockEntity;
+import dev.sgcommand.gate.GateNetwork;
+import dev.sgcommand.gate.GateShape;
+import dev.sgcommand.gate.GateState;
+import dev.sgcommand.gate.Glyphs;
+import dev.sgcommand.registry.ModBlocks;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * Server-side tests for M1. Run them all with {@code .\gradlew.bat runGameTestServer},
+ * or in a dev world with {@code /test runall}.
+ */
+@GameTestHolder(SGCommand.MODID)
+@PrefixGameTestTemplate(false)
+public final class GateTests {
+    private static final String AREA = "gate_test_area";
+    private static final BlockPos GATE_A = new BlockPos(4, 1, 3);
+    private static final BlockPos GATE_B = new BlockPos(15, 1, 3);
+
+    private GateTests() {}
+
+    private static void floor(GameTestHelper helper) {
+        for (int x = 0; x < 22; x++) {
+            for (int z = 0; z < 12; z++) {
+                helper.setBlock(new BlockPos(x, 0, z), Blocks.STONE.defaultBlockState());
+            }
+        }
+    }
+
+    private static StargateBlockEntity placeGate(GameTestHelper helper, BlockPos rel) {
+        helper.setBlock(rel, ModBlocks.STARGATE.get().defaultBlockState().setValue(StargateBlock.FACING, Direction.SOUTH));
+        StargateBlockEntity gate = helper.getBlockEntity(rel);
+        gate.ensureRegistered(helper.getLevel());
+        return gate;
+    }
+
+    @GameTest(template = AREA, timeoutTicks = 600)
+    public static void dialTravelAndShutDown(GameTestHelper helper) {
+        floor(helper);
+        StargateBlockEntity a = placeGate(helper, GATE_A);
+        StargateBlockEntity b = placeGate(helper, GATE_B);
+        helper.assertTrue(Glyphs.isValidAddress(a.getAddress()) && Glyphs.isValidAddress(b.getAddress()), "gates should get addresses");
+        helper.assertTrue(!a.getAddress().equals(b.getAddress()), "addresses should be unique");
+        helper.assertTrue(a.startDialing(b.getAddress()) == null, "dialing should start");
+
+        AtomicReference<Pig> pig = new AtomicReference<>();
+        Vec3 arrival = GateShape.arrivalPoint(helper.absolutePos(GATE_B), Direction.SOUTH);
+        long started = helper.getLevel().getGameTime();
+
+        helper.startSequence()
+                .thenWaitUntil(() -> {
+                    helper.assertTrue(a.getState() == GateState.OPEN, "dialing gate should be OPEN, is " + a.getState());
+                    helper.assertTrue(b.getState() == GateState.OPEN, "target gate should be OPEN, is " + b.getState());
+                })
+                .thenExecute(() -> {
+                    long ticks = helper.getLevel().getGameTime() - started;
+                    SGCommand.LOGGER.info("[GateTests] wormhole open after {} ticks", ticks);
+                    helper.assertTrue(ticks >= 7 * StargateBlockEntity.CHEVRON_TICKS + StargateBlockEntity.OPENING_TICKS,
+                            "gate opened too fast (" + ticks + " ticks)");
+                    helper.assertTrue(a.getChevrons() == 7, "all 7 chevrons should be locked");
+                    helper.assertTrue(b.closeFromDhd(helper.getLevel()) != null, "incoming side must not be able to shut down");
+                    // Walk a pig into gate A's event horizon (standing on the bottom of the ring).
+                    pig.set(helper.spawnWithNoFreeWill(EntityType.PIG, new Vec3(4.5, 2.0, 3.5)));
+                })
+                .thenWaitUntil(() -> {
+                    double d = pig.get().position().distanceTo(arrival);
+                    helper.assertTrue(d < 1.5, "pig should arrive in front of gate B (distance " + d + ")");
+                })
+                .thenExecute(() -> SGCommand.LOGGER.info("[GateTests] pig arrived at gate B, tick {}", helper.getLevel().getGameTime() - started))
+                .thenExecute(() -> helper.assertTrue(a.closeFromDhd(helper.getLevel()) == null, "dialing side should shut down"))
+                .thenWaitUntil(() -> {
+                    helper.assertTrue(a.getState() == GateState.IDLE, "gate A should return to IDLE, is " + a.getState());
+                    helper.assertTrue(b.getState() == GateState.IDLE, "gate B should return to IDLE, is " + b.getState());
+                })
+                .thenSucceed();
+    }
+
+    @GameTest(template = AREA, timeoutTicks = 400)
+    public static void unknownAddressFails(GameTestHelper helper) {
+        floor(helper);
+        StargateBlockEntity a = placeGate(helper, GATE_A);
+        GateNetwork net = GateNetwork.get(helper.getLevel().getServer());
+        List<Integer> nowhere = net.newAddress(helper.getLevel().getRandom());
+
+        helper.assertTrue(a.startDialing(List.of(1, 2, 3)) != null, "a 3-glyph address must be rejected");
+        helper.assertTrue(a.startDialing(nowhere) == null, "dialing should start");
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(a.getState() == GateState.FAILED, "gate should fail at chevron 7, is " + a.getState()))
+                .thenWaitUntil(() -> helper.assertTrue(a.getState() == GateState.IDLE, "gate should reset to IDLE, is " + a.getState()))
+                .thenSucceed();
+    }
+
+    @GameTest(template = AREA)
+    public static void breakingRingBreaksWholeGate(GameTestHelper helper) {
+        floor(helper);
+        StargateBlockEntity a = placeGate(helper, GATE_A);
+        List<Integer> address = a.getAddress();
+        for (int[] c : GateShape.RING) {
+            BlockPos p = GateShape.cellPos(GATE_A, Direction.SOUTH, c[0], c[1]);
+            helper.assertBlockPresent(c[0] == 0 && c[1] == 0 ? ModBlocks.STARGATE.get() : ModBlocks.STARGATE_FRAME.get(), p);
+        }
+
+        helper.destroyBlock(GateShape.cellPos(GATE_A, Direction.SOUTH, 3, 3));
+
+        for (int[] c : GateShape.RING) {
+            helper.assertBlockPresent(Blocks.AIR, GateShape.cellPos(GATE_A, Direction.SOUTH, c[0], c[1]));
+        }
+        helper.assertTrue(GateNetwork.get(helper.getLevel().getServer()).lookup(address) == null, "broken gate should leave the network");
+        helper.succeed();
+    }
+}

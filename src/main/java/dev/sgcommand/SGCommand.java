@@ -1,0 +1,44 @@
+package dev.sgcommand;
+
+import com.mojang.logging.LogUtils;
+import dev.sgcommand.network.ModNetwork;
+import dev.sgcommand.registry.ModBlockEntities;
+import dev.sgcommand.registry.ModBlocks;
+import dev.sgcommand.registry.ModCreativeTabs;
+import dev.sgcommand.registry.ModItems;
+import dev.sgcommand.registry.ModMenus;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import org.slf4j.Logger;
+
+/** Entry point for Stargate Command. Registers every registry and the common config. */
+@Mod(SGCommand.MODID)
+public class SGCommand {
+    public static final String MODID = "sgcommand";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public SGCommand(IEventBus modEventBus, ModContainer modContainer) {
+        ModBlocks.BLOCKS.register(modEventBus);
+        ModItems.ITEMS.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
+        ModCreativeTabs.TABS.register(modEventBus);
+
+        modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(ModNetwork::register);
+        modContainer.registerConfig(ModConfig.Type.COMMON, SGConfig.SPEC);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        LOGGER.info("Stargate Command online. Wormhole duration: {}s", SGConfig.WORMHOLE_DURATION_SECONDS.getAsInt());
+    }
+
+    /** Shorthand for a ResourceLocation in this mod's namespace. */
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+}

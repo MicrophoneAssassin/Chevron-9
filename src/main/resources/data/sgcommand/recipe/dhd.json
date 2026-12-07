@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [ "IRI", "IPI", "SSS" ],
+  "key": {
+    "I": { "item": "sgcommand:naquadah_ingot" },
+    "R": { "item": "minecraft:redstone_block" },
+    "P": { "item": "minecraft:ender_pearl" },
+    "S": { "item": "minecraft:smooth_stone" }
+  },
+  "result": { "id": "sgcommand:dhd", "count": 1 }
+}

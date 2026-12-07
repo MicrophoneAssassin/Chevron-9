@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [ { "item": "sgcommand:naquadah_block" } ],
+  "result": { "id": "sgcommand:naquadah_ingot", "count": 9 }
+}

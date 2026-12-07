@@ -1,0 +1,55 @@
+package dev.sgcommand.registry;
+
+import dev.sgcommand.SGCommand;
+import dev.sgcommand.block.DhdBlock;
+import dev.sgcommand.block.StargateBlock;
+import dev.sgcommand.block.StargateFrameBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModBlocks {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(SGCommand.MODID);
+
+    /** Storage block for naquadah, the core progression material. Off-world ore comes in M2. */
+    public static final DeferredBlock<Block> NAQUADAH_BLOCK = BLOCKS.registerSimpleBlock("naquadah_block",
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(5.0f, 6.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL));
+
+    /** Stargate controller (bottom-centre of the ring). */
+    public static final DeferredBlock<StargateBlock> STARGATE = BLOCKS.registerBlock("stargate", StargateBlock::new,
+            gateProperties());
+
+    /** Invisible filler that makes up the rest of the ring. No item; drops nothing itself. */
+    public static final DeferredBlock<StargateFrameBlock> STARGATE_FRAME = BLOCKS.registerBlock("stargate_frame", StargateFrameBlock::new,
+            gateProperties().noLootTable());
+
+    public static final DeferredBlock<DhdBlock> DHD = BLOCKS.registerBlock("dhd", DhdBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.TERRACOTTA_BROWN)
+                    .strength(4.0f, 1200.0f)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE)
+                    .noOcclusion()
+                    .lightLevel(s -> 5)
+                    .pushReaction(PushReaction.BLOCK));
+
+    private static BlockBehaviour.Properties gateProperties() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(10.0f, 1200.0f)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.NETHERITE_BLOCK)
+                .noOcclusion()
+                .pushReaction(PushReaction.BLOCK);
+    }
+
+    private ModBlocks() {}
+}

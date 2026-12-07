@@ -40,6 +40,7 @@ public final class PlanetSites {
             base = switch (planet.site()) {
                 case PYRAMID -> Pyramid.build(level, BlockPos.ZERO);
                 case SGC -> SgcBase.build(level);
+                case CAMP -> TrainingCamp.build(level);
             };
             net.setPlanetSite(planet.id(), base);
             SGCommand.LOGGER.info("Built the {} gate site at {}", planet.id(), base.toShortString());

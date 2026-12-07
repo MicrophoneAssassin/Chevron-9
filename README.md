@@ -102,3 +102,10 @@ Weapons are hitscan: a shot hits instantly where you aim, and a line of particle
 Goa'uld weapons (staff, zat) need **Marksmanship 5** (creative mode ignores this).
 
 **Jaffa** patrol Abydos day and night in small groups. They shoot staff blasts from range and bash you up close. They drop raw naquadah, and rarely a zat or a piece of their gear.
+
+## First mission: P3X-118
+
+- **P3X-118** (address 3-18-22-9-34-14) is a wooded training world. It's the first planet in every DHD's address book.
+- Its gate stands on a stone dais in a clearing. A Jaffa camp (three tents, a campfire and a supply chest) is about 18 blocks south of the gate, held by a squad of 3 Jaffa. More Jaffa spawn there naturally, day and night.
+- If you arrive after the camp has been cleared (fewer than 2 Jaffa left), a new squad moves in, at most once every 3 minutes.
+- Brand-new players who start in the SGC get a starter kit (M9 pistol, 48 rounds, SGC helmet and vest, bread) and a message telling them to dial P3X-118.

@@ -7,6 +7,7 @@ import dev.sgcommand.gate.GateShape;
 import dev.sgcommand.gate.GateState;
 import dev.sgcommand.gate.Glyphs;
 import dev.sgcommand.gate.Planet;
+import dev.sgcommand.gate.TrainingCamp;
 import dev.sgcommand.gate.PlanetSites;
 import dev.sgcommand.registry.ModBlockEntities;
 import dev.sgcommand.skill.SkillEvents;
@@ -425,6 +426,9 @@ public class StargateBlockEntity extends BlockEntity {
             e.teleportTo(targetLevel, arrive.x, arrive.y, arrive.z, Set.of(), destFacing.toYRot(), e.getXRot());
             if (e instanceof ServerPlayer player) {
                 SkillEvents.onGateTravel(player, targetLevel.dimension());
+                if (targetLevel.dimension().equals(Planet.TRAINING.dimension())) {
+                    TrainingCamp.onArrive(targetLevel, player);
+                }
             }
         }
         playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0f, 0.6f);

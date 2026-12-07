@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
  * someone dials it (see {@link PlanetSites}).
  */
 public record Planet(String id, ResourceKey<Level> dimension, List<Integer> address, SiteType site) {
-    public enum SiteType { PYRAMID, SGC }
+    public enum SiteType { PYRAMID, SGC, CAMP }
 
     public static final Planet ABYDOS = new Planet("abydos",
             ResourceKey.create(Registries.DIMENSION, SGCommand.id("abydos")),
@@ -26,7 +26,17 @@ public record Planet(String id, ResourceKey<Level> dimension, List<Integer> addr
             List.of(28, 26, 5, 36, 11, 29),
             SiteType.SGC);
 
-    public static final List<Planet> ALL = List.of(SGC, ABYDOS);
+    /**
+     * P3X-118: a wooded training world and the first off-world mission. A Jaffa camp sits near the
+     * gate, and a squad turns up whenever someone arrives (see {@link TrainingCamp}).
+     */
+    public static final Planet TRAINING = new Planet("p3x_118",
+            ResourceKey.create(Registries.DIMENSION, SGCommand.id("p3x_118")),
+            List.of(3, 18, 22, 9, 34, 14),
+            SiteType.CAMP);
+
+    /** Order here is the order in the DHD address book: the first mission comes first. */
+    public static final List<Planet> ALL = List.of(SGC, TRAINING, ABYDOS);
 
     public Component displayName() {
         return Component.translatable("sgcommand.planet." + id);

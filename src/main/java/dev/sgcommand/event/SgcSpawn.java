@@ -1,6 +1,13 @@
 package dev.sgcommand.event;
 
 import dev.sgcommand.SGConfig;
+import dev.sgcommand.gate.Glyphs;
+import dev.sgcommand.gate.Planet;
+import dev.sgcommand.registry.ModItems;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import dev.sgcommand.gate.SgcBase;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -41,6 +48,7 @@ public final class SgcSpawn {
         ServerLevel sgc = SgcBase.ensure(player.server);
         if (sgc != null) {
             player.teleportTo(sgc, SgcBase.SPAWN.x, SgcBase.SPAWN.y, SgcBase.SPAWN.z, SgcBase.SPAWN_YAW, 0.0f);
+            giveStarterKit(player);
         }
     }
 
@@ -60,5 +68,21 @@ public final class SgcSpawn {
             event.setDimensionTransition(new DimensionTransition(sgc, SgcBase.SPAWN, Vec3.ZERO, SgcBase.SPAWN_YAW, 0.0f,
                     DimensionTransition.DO_NOTHING));
         }
+    }
+
+    /** Standard SGC issue for a new recruit, plus their first orders. */
+    private static void giveStarterKit(ServerPlayer player) {
+        for (ItemStack stack : new ItemStack[] {
+                new ItemStack(ModItems.PISTOL.get()),
+                new ItemStack(ModItems.PISTOL_ROUNDS.get(), 48),
+                new ItemStack(ModItems.SGC_VEST.get()),
+                new ItemStack(ModItems.SGC_HELMET.get()),
+                new ItemStack(Items.BREAD, 8)}) {
+            if (!player.getInventory().add(stack)) {
+                player.drop(stack, false);
+            }
+        }
+        player.sendSystemMessage(Component.translatable("sgcommand.message.first_mission",
+                Planet.TRAINING.displayName(), Glyphs.format(Planet.TRAINING.address())).withStyle(ChatFormatting.GOLD));
     }
 }

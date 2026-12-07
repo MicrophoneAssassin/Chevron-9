@@ -186,5 +186,8 @@
   "death.attack.sgcommand.staff_blast.player": "%1$s was blasted while fighting %2$s",
   "death.attack.sgcommand.zat": "%1$s was zatted by %2$s",
   "death.attack.sgcommand.zat.item": "%1$s was zatted by %2$s using %3$s",
-  "death.attack.sgcommand.zat.player": "%1$s was zatted while fighting %2$s"
+  "death.attack.sgcommand.zat.player": "%1$s was zatted while fighting %2$s",
+  "sgcommand.planet.p3x_118": "P3X-118",
+  "sgcommand.message.first_mission": "Welcome to Stargate Command. Your first mission: dial %s (%s) from the DHD in the control room and clear the Jaffa camp near the gate. Standard issue is in your pack.",
+  "sgcommand.message.jaffa_patrol": "A Jaffa patrol has moved into the camp!"
 }

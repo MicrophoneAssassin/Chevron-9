@@ -321,6 +321,7 @@ public class StargateBlockEntity extends BlockEntity {
             fail();
             return;
         }
+        other.catchUp(targetLevel);
         if (other.state != GateState.IDLE) {
             fail();
             return;
@@ -343,6 +344,31 @@ public class StargateBlockEntity extends BlockEntity {
         openUntil = until;
         setState(GateState.OPENING);
         playSound(ModSounds.GATE_OPEN.get(), 2.0f, 1.0f);
+    }
+
+    /**
+     * Brings this gate up to date before another gate connects to it. A dimension with no players
+     * stops ticking block entities after 15 seconds, so a gate left behind there (say, the SGC
+     * gate after you walk through it) stays frozen mid-wormhole and would refuse every incoming
+     * call. Anything that should have finished by now is finished here.
+     */
+    private void catchUp(ServerLevel level) {
+        long now = level.getGameTime();
+        long elapsed = now - stateStart;
+        boolean expired = switch (state) {
+            case IDLE -> false;
+            case DIALING -> elapsed >= (long) chevronTicks * (Glyphs.ADDRESS_LENGTH + 2);
+            case OPENING, OPEN -> outgoing ? now >= openUntil : now >= openUntil + 40;
+            case FAILED -> elapsed >= FAIL_TICKS;
+            case CLOSING -> elapsed >= CLOSING_TICKS;
+        };
+        if (expired) {
+            remoteDim = null;
+            remotePos = null;
+            chevrons = 0;
+            outgoing = false;
+            setState(GateState.IDLE);
+        }
     }
 
     private void fail() {

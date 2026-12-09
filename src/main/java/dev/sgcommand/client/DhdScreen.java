@@ -65,10 +65,10 @@ public class DhdScreen extends AbstractContainerScreen<DhdMenu> {
         addRenderableWidget(Button.builder(Component.translatable("sgcommand.dhd.clear"), b -> {
             entered.clear();
             refresh();
-        }).bounds(px, topPos + 98, 50, 18).build());
+        }).bounds(px, topPos + 102, 50, 18).build());
         addRenderableWidget(Button.builder(Component.translatable("sgcommand.dhd.close"),
                 b -> PacketDistributor.sendToServer(new CloseGatePayload(menu.dhdPos)))
-                .bounds(px + 54, topPos + 98, 56, 18)
+                .bounds(px + 54, topPos + 102, 56, 18)
                 .tooltip(Tooltip.create(Component.translatable("sgcommand.dhd.close.tooltip")))
                 .build());
 
@@ -171,11 +171,11 @@ public class DhdScreen extends AbstractContainerScreen<DhdMenu> {
             sb.append(i < entered.size() ? Integer.toString(entered.get(i)) : "_");
         }
         g.drawString(font, Component.translatable("sgcommand.dhd.entered"), x, 80, 0xFF8894A3, false);
-        g.drawString(font, sb.toString(), x + 46, 80, 0xFFFFFFFF, false);
+        g.drawString(font, sb.toString(), x, 90, 0xFFFFFFFF, false);
 
-        g.drawString(font, Component.translatable("sgcommand.dhd.address_book"), x, 124, 0xFF8894A3, false);
+        g.drawString(font, Component.translatable("sgcommand.dhd.address_book"), x, 126, 0xFF8894A3, false);
         if (menu.book.isEmpty()) {
-            g.drawString(font, Component.translatable("sgcommand.dhd.no_gates"), x, 138, 0xFF606870, false);
+            g.drawString(font, Component.translatable("sgcommand.dhd.no_gates"), x, 140, 0xFF606870, false);
         }
     }
 

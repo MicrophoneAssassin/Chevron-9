@@ -1,7 +1,7 @@
 # Stargate Mod: Scope
 
 **Target:** NeoForge 1.21.1 · Java 21 · mod id `sgcommand` (working name)
-**Status:** Scoping. No code yet.
+**Status:** v1 (M0–M7) built, playtest fixes in progress (0.7.x). v2 planned in §8.
 
 ## 1. The pitch
 
@@ -164,4 +164,79 @@ The game is playable end to end at M5. M1 is where most of the technical risk si
    and its levels give perk points for that skill's own perks.
 4. ~~**Combat feel**~~ **Decided (2026-12-06): hitscan.** Guns and energy weapons hit instantly
    along the aim line, with tracer particles. Ammo and reloads still apply.
-5. **Single-player first or multiplayer first**: this affects how much sync and party work goes into v1.
+5. ~~**Single-player first or multiplayer first**~~ **Decided (2026-12-08): multiplayer first.**
+   Every v2 milestone is tested on a hosted two-player world, and sync and per-player data are
+   must-haves, not polish.
+
+---
+
+## 8. v2 plan
+
+Decided 2026-12-08: go straight to v2 (no separate 1.0 release phase; playtest fixes keep landing
+as 0.x patches alongside). v2 focuses on **co-op / team play** and a **living SGC**, multiplayer first.
+New worlds, tier 4 gear, ships, Atlantis and a story stay out of scope for now.
+
+**Done for every milestone:** works on a hosted two-player world (e4mc), two players can do
+everything at once without desync, and the base and team state survive a server restart.
+
+| M | Deliverable | Rough size |
+|---|---|---|
+| **M8** | Co-op foundation: multiplayer audit, SG teams, team-aware combat and UI | Medium |
+| **M9** | Leadership skill and team play: 6th skill, aura perks, downed-and-revive | Medium |
+| **M10** | Living SGC: generic personnel NPCs with jobs and gate-alarm reactions | Large |
+| **M11** | Base upgrades: armory, lab and infirmary tiers bought with research and naquadah | Medium |
+
+### M8: Co-op foundation
+
+- **Multiplayer audit** (first, before new features): two players at one DHD, both watching the gate
+  dial; iris and GDO from either player; two players stepping through together; skills, perks and
+  cold exposure per player across join, respawn and dimension change; garrison and boss respawn
+  timers with one player off-world and one at home; `/sgc rebuild` with players inside.
+- **SG teams**: "SG-1", "SG-2"… A player creates a team and invites others (command plus a Team tab
+  on the skill screen). Up to 4 members. Saved per world.
+- **Team-aware combat**: no friendly fire between teammates from guns, zats, staff weapons or C4
+  (configurable).
+- **Team awareness**: teammate names and health on the skill screen's Team tab; the DHD and the gate
+  room show which teammates are off-world and on which planet.
+- **Radio** item: a team-only chat channel that works across dimensions.
+
+### M9: Leadership skill and team play
+
+- **Leadership** (6th skill, from §2 Pillar C): levels from fighting near teammates, reviving them and
+  finishing missions as a team.
+- **Perks (3 × 3 ranks):** *Rally* (aura: regeneration for nearby teammates), *Fire Team* (aura:
+  damage and reload bonus), *Nobody Left Behind* (faster revives, revived teammates get absorption).
+- **Downed and revive:** in a team, lethal damage knocks a player down for 30 s instead of killing
+  them; a teammate holds use on them to revive. Off-team players and solo players die as now.
+  Configurable.
+- **Shared mission XP:** kills of garrison Jaffa and bosses give a share of XP to teammates within
+  32 blocks.
+
+### M10: Living SGC
+
+Generic personnel only (no named characters, per §5).
+
+- **Personnel NPCs:** gate technician (control room), airmen (gate room guards), medic (infirmary),
+  quartermaster (armory), scientist (research lab). Code-built posts in the base so `/sgc rebuild`
+  places them.
+- **Jobs:** the technician calls out chevrons and "unscheduled offworld activation"; the medic heals
+  players who lie in the infirmary bed faster; the quartermaster trades through a requisition screen;
+  the scientist speeds up research while you are nearby.
+- **Gate alarm:** on an incoming wormhole, the airmen take positions at the ramp and fire on hostile
+  mobs that come through with the iris open; they stand down when it closes.
+- **Light routines:** personnel walk between their post and the mess/quarters and don't wander off
+  the base.
+
+### M11: Base upgrades
+
+- **Tiers** for the armory, research lab and infirmary (3 each), bought with naquadah plus research
+  items. Upgrades are shared by everyone in the world, like unlocked addresses.
+- Each tier **changes the room** (code-built, applied on purchase) and its function: more requisition
+  stock and better gear (armory), faster and parallel research (lab), faster healing and effect
+  clearing (infirmary).
+- An **upgrade screen** at the SGC (a base terminal) shows tiers, costs and what each unlocks.
+
+### Later (not planned yet)
+
+New worlds (Ancient city, Asgard world, random P-numbers), tier 4 Ancient/Asgard gear, MALP,
+sarcophagus, ring transporter, attachments, original sounds.

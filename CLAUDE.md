@@ -2,27 +2,7 @@
 
 NeoForge 1.21.1 mod, Java 21. Versions are in `gradle.properties`.
 
-## Layout
-
-```
-src/main/java/dev/sgcommand/
-  SGCommand.java          mod entry point
-  SGCommandClient.java    client-only entry point (config screen, keys, renderers)
-  SGConfig.java           common config
-  registry/               blocks, items, entities, menus, sounds, creative tab
-  block/ blockentity/     gate, DHD, iris control, C4, infirmary, elevator
-  gate/                   gate network, planets, code-built sites (SGC, temple, ha'tak...)
-  skill/ research/        skills and perks; research lab
-  combat/ entity/ item/   weapons, enemies, artifacts
-  client/ menu/ network/  screens and renderers, menus, payloads
-  event/                  commands, spawn, cold, enemy damage
-  test/                   GameTests
-src/main/resources/
-  assets/sgcommand/       models, textures, lang, sounds.json
-  data/                   dimensions, worldgen, loot tables, recipes, advancements, tags
-src/main/templates/       neoforge.mods.toml
-tools/                    Abydos worldgen generator, empty test structure writer
-```
+Where things are in the code: `docs/code-layout.md`. Read it when you need to find a file.
 
 ## Commands
 
